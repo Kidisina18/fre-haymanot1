@@ -984,7 +984,19 @@ function handleRegSubmit(event) {
     phone: trimValue("phone"),
     address: trimValue("address"),
     notes: trimValue("notes")
-  };
+  };fetch(
+  'https://script.google.com/macros/s/AKfycbxLOsuVtKIR1QDqGs4CftFap0sDZM2eZOj2IjAaX92keNufD3tQLQ9hvSUVTe5ZeJwt5A/exec',
+  {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(data),
+  }
+)
+  .then((response) => response.json())
+  .then((result) => console.log(' success:', result))
+  .catch((error) => console.error('Error:', error));
 
   var valid = true;
   var required = ["studentName", "gender", "grade", "dept", "guardian", "address"];
