@@ -1,84 +1,319 @@
-<div class="section-title">2. የወላጅ / የቅርብ ተጠሪ መረጃ (Guardian Information)</div>
-            <div class="grid">
-                <div class="form-group">
-                    <label for="guardianName">የወላጅ ወይም አሳዳጊ ስም <span class="req">*</span></label>
-                    <input type="text" id="guardianName" placeholder="ሙሉ ስም" required>
-                </div>
+[12/14/2026 11:05 PM] Asir: <!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ፍሬ ሃይማኖት ሰንበት ትምህርት ቤት - የምዝገባ ቅጽ</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-                <div class="form-group">
-                    <label for="guardianPhone">የወላጅ ስልክ ቁጥር <span class="req">*</span></label>
-                    <input type="tel" id="guardianPhone" placeholder="09..." required>
-                </div>
+        body {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            line-height: 1.6;
+            padding: 24px 16px;
+        }
 
-                <div class="form-group full-width">
-                    <label for="address">የመኖሪያ ሰፈር / አድራሻ</label>
-                    <input type="text" id="address" placeholder="ለምሳሌ፡ አዲስ አበባ፣ ቦሌ ክ/ከተማ">
-                </div>
-            </div>
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+            overflow: hidden;
+            border-top: 6px solid #d97706;
+        }
 
-            <button type="submit" class="submit-btn">ምዝገባውን አጠናቅቅ (Submit Registration)</button>
-        </form>
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+            color: #ffffff;
+            padding: 36px 24px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+            letter-spacing: 0.4px;
+        }
+
+        .header p {
+            font-size: 15px;
+            color: #e2e8f0;
+        }
+
+        .content {
+            padding: 32px;
+        }
+
+        .section-header {
+            font-size: 17px;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+            margin-top: 24px;
+        }
+
+        .section-header:first-child {
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 14px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        label span.req {
+            color: #dc2626;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #0f172a;
+            background-color: #ffffff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #1e3a8a;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 22px;
+            transition: background-color 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        #ticketView {
+            display: none;
+            text-align: center;
+        }
+
+        .ticket-card {
+            background-color: #ecfdf5;
+            border: 2px dashed #10b981;
+            border-radius: 10px;
+            padding: 24px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .ticket-title {
+            color: #065f46;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .ticket-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid #a7f3d0;
+            font-size: 15px;
+        }
+
+        .ticket-row:last-child {
+            border-bottom: none;
+        }
+[12/14/2026 11:05 PM] Asir: .reset-btn {
+            padding: 12px 24px;
+            background-color: #475569;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .reset-btn:hover {
+            background-color: #334155;
+        }
+
+        .footer {
+            background-color: #f8fafc;
+            text-align: center;
+            padding: 16px;
+            font-size: 13px;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            .content {
+                padding: 22px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>ፍሬ ሃይማኖት ሰንበት ትምህርት ቤት</h1>
+        <p>የተማሪዎች ኦንላይን የምዝገባ ቅጽ (Fre Haymanot Sunday School)</p>
     </div>
 
-    <!-- Confirmation Ticket View -->
-    <div id="ticket-view">
-        <div class="ticket-header">✅ ምዝገባዎ በተሳካ ሁኔታ ተጠናቋል!</div>
-        <p style="color: var(--text-muted); font-size: 0.9rem;">ይህንን የምዝገባ መለያ ቁጥር (Ticket) ይያዙ ወይም ስክሪንሾት ያንሱ።</p>
-        
-        <div class="ticket-box" id="ticket-details"></div>
+    <div class="content">
+        <div id="formContainer">
+            <form id="studentForm">
+                <div class="section-header">1. የተማሪው/ዋ መረጃ</div>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="fullName">ሙሉ ስም ከነአያት <span class="req">*</span></label>
+                        <input type="text" id="fullName" placeholder="ለምሳሌ፡ አበበ ከበደ ዳምጤ" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="christianName">የክርስትና ስም</label>
+                        <input type="text" id="christianName" placeholder="ለምሳሌ፡ ገብረ ሚካኤል">
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">ጾታ <span class="req">*</span></label>
+                        <select id="gender" required>
+                            <option value="">ይምረጡ...</option>
+                            <option value="ወንድ">ወንድ</option>
+                            <option value="ሴት">ሴት</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">ዕድሜ <span class="req">*</span></label>
+                        <input type="number" id="age" min="4" max="99" placeholder="ዕድሜ ያስገቡ" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="grade">የመደበኛ ትምህርት ክፍል <span class="req">*</span></label>
+                        <select id="grade" required>
+                            <option value="">ክፍል ይምረጡ...</option>
+                            <option value="KG / ቅድመ መደበኛ">KG / ቅድመ መደበኛ</option>
+                            <option value="1ኛ - 4ኛ ክፍል">1ኛ - 4ኛ ክፍል</option>
+                            <option value="5ኛ - 8ኛ ክፍል">5ኛ - 8ኛ ክፍል</option>
+                            <option value="9ኛ - 12ኛ ክፍል">9ኛ - 12ኛ ክፍል</option>
+                            <option value="ዩኒቨርሲቲ / ኮሌጅ">ዩኒቨርሲቲ / ኮሌጅ</option>
+                            <option value="ሌላ / ሰራተኛ">ሌላ / ሰራተኛ</option>
+                        </select>
+                    </div>
+                </div>
 
-        <button class="reset-btn" onclick="resetForm()">ሌላ ተማሪ መዝግብ</button>
+                <div class="section-header">2. የወላጅ / ተጠሪ መረጃ</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="parentName">የወላጅ ወይም አሳዳጊ ስም <span class="req">*</span></label>
+                        <input type="text" id="parentName" placeholder="ሙሉ ስም" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="parentPhone">የወላጅ ስልክ ቁጥር <span class="req">*</span></label>
+                        <input type="tel" id="parentPhone" placeholder="09..." required>
+[12/14/2026 11:05 PM] Asir: </div>
+                    <div class="form-group full-width">
+                        <label for="address">የመኖሪያ ሰፈር / አድራሻ</label>
+                        <input type="text" id="address" placeholder="ለምሳሌ፡ አዲስ አበባ">
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">ምዝገባውን አጠናቅቅ</button>
+            </form>
+        </div>
+
+        <div id="ticketView">
+            <div class="ticket-title">✅ ምዝገባዎ በተሳካ ሁኔታ ተጠናቋል!</div>
+            <p style="color: #475569; font-size: 14px;">ይህንን የምዝገባ መለያ ቁጥር (Ticket) ይያዙ ወይም ስክሪንሾት ያንሱ።</p>
+            <div class="ticket-card" id="ticketDetails"></div>
+            <button type="button" class="reset-btn" onclick="resetForm()">ሌላ ተማሪ መዝግብ</button>
+        </div>
     </div>
 
-    <footer>
+    <div class="footer">
         &copy; 2026 ፍሬ ሃይማኖት ሰንበት ትምህርት ቤት። መብቱ በህግ የተጠበቀ ነው።
-    </footer>
+    </div>
 </div>
 
 <script>
-    const form = document.getElementById('regForm');
-    const formSection = document.getElementById('form-section');
-    const ticketView = document.getElementById('ticket-view');
-    const ticketDetails = document.getElementById('ticket-details');
+    const studentForm = document.getElementById('studentForm');
+    const formContainer = document.getElementById('formContainer');
+    const ticketView = document.getElementById('ticketView');
+    const ticketDetails = document.getElementById('ticketDetails');
 
-    form.addEventListener('submit', function(e) {
+    studentForm.addEventListener('submit', function(e) {
         e.preventDefault();
 
-        // Generate a random registration ticket number
         const ticketId = 'FH-' + Math.floor(100000 + Math.random() * 900000);
         const dateStr = new Date().toLocaleDateString('en-GB');
-
-        const data = {
-            ticketId: ticketId,
-            fullName: document.getElementById('fullName').value,
-            christianName: document.getElementById('christianName').value || 'አልተገለጸም',
-            gender: document.getElementById('gender').value,
-            age: document.getElementById('age').value,
-            grade: document.getElementById('grade').value,
-            guardianName: document.getElementById('guardianName').value,
-            guardianPhone: document.getElementById('guardianPhone').value,
-            date: dateStr
-        };
+        const fullName = document.getElementById('fullName').value;
+        const christianName = document.getElementById('christianName').value || 'አልተገለጸም';
+        const gender = document.getElementById('gender').value;
+        const age = document.getElementById('age').value;
+        const grade = document.getElementById('grade').value;
+        const parentName = document.getElementById('parentName').value;
+        const parentPhone = document.getElementById('parentPhone').value;
 
         ticketDetails.innerHTML = 
-            <div class="ticket-detail"><strong>የመለያ ቁጥር (Ticket ID):</strong> <span style="color:#065f46; font-weight:bold;">${data.ticketId}</span></div>
-            <div class="ticket-detail"><strong>ሙሉ ስም:</strong> <span>${data.fullName}</span></div>
-            <div class="ticket-detail"><strong>የክርስትና ስም:</strong> <span>${data.christianName}</span></div>
-            <div class="ticket-detail"><strong>ጾታ / ዕድሜ:</strong> <span>${data.gender} (${data.age} ዓመት)</span></div>
-            <div class="ticket-detail"><strong>የትምህርት ደረጃ:</strong> <span>${data.grade}</span></div>
-            <div class="ticket-detail"><strong>የወላጅ ስም:</strong> <span>${data.guardianName}</span></div>
-            <div class="ticket-detail"><strong>የወላጅ ስልክ:</strong> <span>${data.guardianPhone}</span></div>
-            <div class="ticket-detail"><strong>የተመዘገበበት ቀን:</strong> <span>${data.date}</span></div>
+            <div class="ticket-row"><strong>የመለያ ቁጥር (Ticket ID):</strong> <span style="color:#065f46; font-weight:700;">${ticketId}</span></div>
+            <div class="ticket-row"><strong>ሙሉ ስም:</strong> <span>${fullName}</span></div>
+            <div class="ticket-row"><strong>የክርስትና ስም:</strong> <span>${christianName}</span></div>
+            <div class="ticket-row"><strong>ጾታ / ዕድሜ:</strong> <span>${gender} (${age} ዓመት)</span></div>
+            <div class="ticket-row"><strong>ክፍል:</strong> <span>${grade}</span></div>
+            <div class="ticket-row"><strong>የወላጅ ስም:</strong> <span>${parentName}</span></div>
+            <div class="ticket-row"><strong>የወላጅ ስልክ:</strong> <span>${parentPhone}</span></div>
+            <div class="ticket-row"><strong>ቀን:</strong> <span>${dateStr}</span></div>
         ;
 
-        formSection.style.display = 'none';
+        formContainer.style.display = 'none';
         ticketView.style.display = 'block';
     });
 
     function resetForm() {
-        form.reset();
+        studentForm.reset();
         ticketView.style.display = 'none';
-        formSection.style.display = 'block';
+        formContainer.style.display = 'block';
     }
 </script>
 
