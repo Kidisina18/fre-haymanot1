@@ -1,0 +1,86 @@
+<div class="section-title">2. የወላጅ / የቅርብ ተጠሪ መረጃ (Guardian Information)</div>
+            <div class="grid">
+                <div class="form-group">
+                    <label for="guardianName">የወላጅ ወይም አሳዳጊ ስም <span class="req">*</span></label>
+                    <input type="text" id="guardianName" placeholder="ሙሉ ስም" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="guardianPhone">የወላጅ ስልክ ቁጥር <span class="req">*</span></label>
+                    <input type="tel" id="guardianPhone" placeholder="09..." required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="address">የመኖሪያ ሰፈር / አድራሻ</label>
+                    <input type="text" id="address" placeholder="ለምሳሌ፡ አዲስ አበባ፣ ቦሌ ክ/ከተማ">
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">ምዝገባውን አጠናቅቅ (Submit Registration)</button>
+        </form>
+    </div>
+
+    <!-- Confirmation Ticket View -->
+    <div id="ticket-view">
+        <div class="ticket-header">✅ ምዝገባዎ በተሳካ ሁኔታ ተጠናቋል!</div>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">ይህንን የምዝገባ መለያ ቁጥር (Ticket) ይያዙ ወይም ስክሪንሾት ያንሱ።</p>
+        
+        <div class="ticket-box" id="ticket-details"></div>
+
+        <button class="reset-btn" onclick="resetForm()">ሌላ ተማሪ መዝግብ</button>
+    </div>
+
+    <footer>
+        &copy; 2026 ፍሬ ሃይማኖት ሰንበት ትምህርት ቤት። መብቱ በህግ የተጠበቀ ነው።
+    </footer>
+</div>
+
+<script>
+    const form = document.getElementById('regForm');
+    const formSection = document.getElementById('form-section');
+    const ticketView = document.getElementById('ticket-view');
+    const ticketDetails = document.getElementById('ticket-details');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        // Generate a random registration ticket number
+        const ticketId = 'FH-' + Math.floor(100000 + Math.random() * 900000);
+        const dateStr = new Date().toLocaleDateString('en-GB');
+
+        const data = {
+            ticketId: ticketId,
+            fullName: document.getElementById('fullName').value,
+            christianName: document.getElementById('christianName').value || 'አልተገለጸም',
+            gender: document.getElementById('gender').value,
+            age: document.getElementById('age').value,
+            grade: document.getElementById('grade').value,
+            guardianName: document.getElementById('guardianName').value,
+            guardianPhone: document.getElementById('guardianPhone').value,
+            date: dateStr
+        };
+
+        ticketDetails.innerHTML = 
+            <div class="ticket-detail"><strong>የመለያ ቁጥር (Ticket ID):</strong> <span style="color:#065f46; font-weight:bold;">${data.ticketId}</span></div>
+            <div class="ticket-detail"><strong>ሙሉ ስም:</strong> <span>${data.fullName}</span></div>
+            <div class="ticket-detail"><strong>የክርስትና ስም:</strong> <span>${data.christianName}</span></div>
+            <div class="ticket-detail"><strong>ጾታ / ዕድሜ:</strong> <span>${data.gender} (${data.age} ዓመት)</span></div>
+            <div class="ticket-detail"><strong>የትምህርት ደረጃ:</strong> <span>${data.grade}</span></div>
+            <div class="ticket-detail"><strong>የወላጅ ስም:</strong> <span>${data.guardianName}</span></div>
+            <div class="ticket-detail"><strong>የወላጅ ስልክ:</strong> <span>${data.guardianPhone}</span></div>
+            <div class="ticket-detail"><strong>የተመዘገበበት ቀን:</strong> <span>${data.date}</span></div>
+        ;
+
+        formSection.style.display = 'none';
+        ticketView.style.display = 'block';
+    });
+
+    function resetForm() {
+        form.reset();
+        ticketView.style.display = 'none';
+        formSection.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
