@@ -1,1261 +1,1245 @@
-[12/14/2026 11:45 PM] Asir: <!DOCTYPE html>
-<html lang="am">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ወንጂ ፍሬ ሃይማኖት ሰንበት ትምህርት ቤት | Wonji Fre Haymanot Sunday School</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #1e3a8a;
-            --primary-dark: #172554;
-            --primary-light: #2563eb;
-            --accent: #d97706;
-            --accent-hover: #b45309;
-            --bg-body: #f8fafc;
-            --bg-card: #ffffff;
-            --text-dark: #0f172a;
-            --text-muted: #475569;
-            --border: #cbd5e1;
-            --success-bg: #ecfdf5;
-            --success-border: #10b981;
-            --success-text: #065f46;
-            --radius: 12px;
-            --shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
-            background-color: var(--bg-body);
-            color: var(--text-dark);
-            line-height: 1.65;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-
-        /* Navigation */
-        .navbar {
-            background-color: var(--primary-dark);
-            color: #ffffff;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
-            border-bottom: 3px solid var(--accent);
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 12px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            color: #ffffff;
-            text-decoration: none;
-            background: none;
-            border: none;
-            font-family: inherit;
-        }
-
-        .brand-icon {
-            background: linear-gradient(135deg, var(--accent), #f59e0b);
-            color: #ffffff;
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 20px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-        }
-
-        .brand-text {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: #ffffff;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            list-style: none;
-        }
-
-        .nav-links button.nav-item {
-            background: transparent;
-            border: none;
-            color: #e2e8f0;
-            font-family: inherit;
-            font-size: 0.9rem;
-            font-weight: 500;
-            padding: 8px 12px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background 0.2s, color 0.2s;
-        }
-
-        .nav-links button.nav-item:hover,
-        .nav-links button.nav-item.active {
-            background-color: rgba(255, 255, 255, 0.14);
-            color: #ffffff;
-        }
-
-        .nav-links button.btn-nav-reg {
-            background-color: var(--accent);
-            color: #ffffff;
-            font-weight: 600;
-        }
-
-        .nav-links button.btn-nav-reg:hover {
-            background-color: var(--accent-hover);
-        }
-[12/14/2026 11:45 PM] Asir: .lang-btn {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1.5px solid var(--accent);
-            color: #ffffff;
-            padding: 6px 14px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-left: 6px;
-            transition: background 0.2s;
-        }
-
-        .lang-btn:hover {
-            background-color: var(--accent);
-        }
-
-        .menu-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: #ffffff;
-            font-size: 1.7rem;
-            cursor: pointer;
-        }
-
-        /* Views */
-        .page-view {
-            display: none;
-            animation: fadeIn 0.2s ease-in-out;
-        }
-
-        .page-view.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        /* Hero Banner */
-        .hero {
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #1e40af 100%);
-            color: #ffffff;
-            padding: 56px 20px;
-            text-align: center;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            background: rgba(217, 119, 6, 0.2);
-            border: 1px solid var(--accent);
-            color: #fbbf24;
-            padding: 4px 14px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 14px;
-        }
-
-        .hero-content {
-            max-width: 820px;
-            margin: 0 auto;
-        }
-
-        .hero h1 {
-            font-size: 2.2rem;
-            margin-bottom: 12px;
-            line-height: 1.3;
-        }
-
-        .hero p {
-            font-size: 1.05rem;
-            color: #cbd5e1;
-            margin-bottom: 24px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 14px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        /* Buttons */
-        .btn {
-            display: inline-block;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            border: none;
-            font-family: inherit;
-            transition: transform 0.1s, background-color 0.2s;
-        }
-
-        .btn:active {
-            transform: scale(0.98);
-        }
-
-        .btn-primary {
-            background-color: var(--accent);
-            color: #ffffff;
-        }
-
-        .btn-primary:hover {
-            background-color: var(--accent-hover);
-        }
-
-        .btn-outline {
-            background-color: transparent;
-            border: 2px solid #ffffff;
-            color: #ffffff;
-        }
-
-        .btn-outline:hover {
-            background-color: rgba(255, 255, 255, 0.12);
-        }
-
-        .btn-blue {
-            background-color: var(--primary);
-            color: #ffffff;
-            width: 100%;
-        }
-
-        .btn-blue:hover {
-            background-color: var(--primary-light);
-        }
-
-        /* Layout & Cards */
-        .main-container {
-            max-width: 1140px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            width: 100%;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 36px;
-        }
-
-        .section-header h2 {
-            font-size: 1.8rem;
-            color: var(--primary);
-            margin-bottom: 8px;
-        }
-
-        .section-header p {
-            color: var(--text-muted);
-            max-width: 650px;
-            margin: 0 auto;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 24px;
-        }
-[12/14/2026 11:45 PM] Asir: .card {
-            background: var(--bg-card);
-            border-radius: var(--radius);
-            padding: 26px;
-            box-shadow: var(--shadow);
-            border: 1px solid #e2e8f0;
-            border-top: 4px solid var(--primary);
-        }
-
-        .card.gold-top {
-            border-top-color: var(--accent);
-        }
-
-        .card-tag {
-            display: inline-block;
-            background: #eff6ff;
-            color: var(--primary);
-            font-size: 0.8rem;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 6px;
-            margin-bottom: 10px;
-        }
-
-        .card h3 {
-            color: var(--primary-dark);
-            margin-bottom: 10px;
-            font-size: 1.2rem;
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        /* Stats Strip */
-        .stats-bar {
-            background: #ffffff;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            padding: 24px;
-            margin-top: -46px;
-            position: relative;
-            z-index: 10;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 20px;
-            text-align: center;
-            border: 1px solid #e2e8f0;
-        }
-
-        .stat-item h4 {
-            font-size: 1.6rem;
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        .stat-item span {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
-
-        /* Forms */
-        .form-card {
-            max-width: 740px;
-            margin: 0 auto;
-            background: var(--bg-card);
-            padding: 36px;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            border-top: 5px solid var(--accent);
-        }
-
-        .form-section-title {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin: 22px 0 14px;
-            padding-bottom: 6px;
-            border-bottom: 2px solid #e2e8f0;
-        }
-
-        .form-section-title:first-child {
-            margin-top: 0;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 14px;
-        }
-
-        .full-width {
-            grid-column: 1 / -1;
-        }
-
-        label {
-            font-size: 0.92rem;
-            font-weight: 600;
-            margin-bottom: 6px;
-            color: var(--text-dark);
-        }
-
-        .req {
-            color: #dc2626;
-        }
-
-        input, select, textarea {
-            padding: 12px 14px;
-            border: 1.5px solid var(--border);
-            border-radius: 8px;
-            font-size: 0.95rem;
-            font-family: inherit;
-            color: var(--text-dark);
-            background: #ffffff;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            border-color: var(--primary-light);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-        }
-
-        /* Ticket Box */
-        .ticket-box {
-            display: none;
-            background: var(--success-bg);
-            border: 2px dashed var(--success-border);
-            border-radius: var(--radius);
-            padding: 28px;
-            margin-top: 10px;
-        }
-
-        .ticket-title {
-            color: var(--success-text);
-            font-size: 1.35rem;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 10px;
-        }
-
-        .ticket-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 9px 0;
-            border-bottom: 1px solid #a7f3d0;
-            font-size: 0.95rem;
-            gap: 12px;
-        }
-[12/14/2026 11:45 PM] Asir: .ticket-row:last-child {
-            border-bottom: none;
-        }
-
-        /* Table for Records */
-        .table-wrapper {
-            overflow-x: auto;
-            background: #ffffff;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            border: 1px solid #e2e8f0;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.92rem;
-        }
-
-        th, td {
-            padding: 14px 16px;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        th {
-            background-color: var(--primary-dark);
-            color: #ffffff;
-            font-weight: 600;
-        }
-
-        tr:hover {
-            background-color: #f8fafc;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--primary-dark);
-            color: #cbd5e1;
-            text-align: center;
-            padding: 28px 20px;
-            margin-top: auto;
-            font-size: 0.9rem;
-            border-top: 3px solid var(--accent);
-        }
-
-        /* Mobile Responsiveness */
-        @media (max-width: 960px) {
-            .menu-toggle {
-                display: block;
-            }
-
-            .nav-links {
-                display: none;
-                width: 100%;
-                flex-direction: column;
-                align-items: stretch;
-                padding-top: 14px;
-                gap: 6px;
-            }
-
-            .nav-links.show {
-                display: flex;
-            }
-
-            .nav-links button.nav-item {
-                text-align: left;
-                width: 100%;
-                padding: 10px 14px;
-            }
-
-            .lang-btn {
-                margin-left: 0;
-                margin-top: 6px;
-                text-align: center;
-            }
-
-            .form-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Wonji Fre Haymanot Sunday School - ወንጂ ፍሬ ሃይማኖት ሰንበት ትምህርት ቤት">
+<title>Wonji Fre Haymanot Sunday School</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4c3a'/%3E%3Cpath d='M28 10h8v14h14v8H36v22h-8V32H14v-8h14z' fill='%23e0b04a'/%3E%3C/svg%3E">
+<style>
+:root{
+  --green:#0f4c3a;
+  --green-dark:#0a3629;
+  --green-soft:#e8f2ee;
+  --gold:#e0b04a;
+  --gold-dark:#b8872a;
+  --red:#a4262c;
+  --ink:#1d2a26;
+  --muted:#5b6b65;
+  --bg:#faf8f3;
+  --card:#ffffff;
+  --line:#e4e0d4;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(15,76,58,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans Ethiopic","Nyala","Abyssinica SIL",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.65;min-height:100vh;display:flex;flex-direction:column;
+}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+.container{width:100%;max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* Header */
+header.site-header{background:var(--green);color:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 20px;max-width:1100px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:none;color:#fff;text-align:left}
+.brand svg{width:38px;height:38px;flex:none}
+.brand span{font-weight:700;font-size:1.02rem;line-height:1.25;max-width:230px}
+.nav-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:6px 12px;font-size:1.1rem}
+nav.main-nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav-btn{background:transparent;border:none;color:#e9f3ef;padding:8px 12px;border-radius:8px;font-size:.93rem;font-weight:500;transition:background .15s}
+.nav-btn:hover{background:rgba(255,255,255,.12)}
+.nav-btn.active{background:var(--gold);color:var(--green-dark);font-weight:700}
+.lang-toggle{display:flex;border:1px solid rgba(255,255,255,.55);border-radius:999px;overflow:hidden;margin-left:6px}
+.lang-btn{background:transparent;border:none;color:#fff;padding:6px 12px;font-size:.85rem;font-weight:600}
+.lang-btn.active{background:#fff;color:var(--green)}
+
+/* Pages */
+main{flex:1}
+.page{display:none;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.section{padding:48px 0}
+.page-head{background:linear-gradient(135deg,var(--green) 0%,var(--green-dark) 100%);color:#fff;padding:44px 0 38px;text-align:center}
+.page-head h1{font-size:2rem;margin-bottom:6px}
+.page-head p{color:#d6e7e0;max-width:660px;margin:0 auto}
+h2.sec-title{font-size:1.55rem;color:var(--green);margin-bottom:8px;text-align:center}
+.sec-title-bar{width:60px;height:4px;background:var(--gold);border-radius:4px;margin:0 auto 28px}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--green-dark),var(--green) 55%,#1c6b52);color:#fff;text-align:center;padding:70px 0 60px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 10%,rgba(224,176,74,.22),transparent 45%);pointer-events:none}
+.hero .container{position:relative;z-index:1}
+.badge{display:inline-block;background:rgba(224,176,74,.2);border:1px solid var(--gold);color:#f6dd9d;padding:5px 16px;border-radius:999px;font-size:.85rem;margin-bottom:18px}
+.hero h1{font-size:2.5rem;line-height:1.25;margin-bottom:14px}
+.hero p.lead{max-width:680px;margin:0 auto 26px;color:#d9ebe4;font-size:1.08rem}
+.btn{display:inline-block;border:none;border-radius:10px;padding:12px 24px;font-size:1rem;font-weight:700;transition:transform .12s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:var(--green-dark)}
+.btn-gold:hover{background:#ecc060}
+.btn-ghost{background:transparent;border:2px solid #fff;color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-dark)}
+.btn-outline{background:#fff;border:2px solid var(--green);color:var(--green)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-sm{padding:6px 12px;font-size:.82rem;border-radius:8px}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* Stats */
+.stats{background:#fff;border-bottom:1px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:center}
+.stat{padding:26px 10px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat .num{font-size:2rem;font-weight:800;color:var(--green)}
+.stat .lbl{color:var(--muted);font-size:.93rem}
+
+/* Cards */
+.grid{display:grid;gap:22px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.card h3{color:var(--green);margin-bottom:8px;font-size:1.15rem}
+.card p{color:var(--muted)}
+.icon{width:52px;height:52px;border-radius:14px;background:var(--green-soft);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:14px}
+.card.accent{border-top:5px solid var(--gold)}
+.mv-card{background:var(--green);color:#fff;border:none}
+.mv-card h3{color:var(--gold)}
+.mv-card p{color:#dcebe5}
+.list{list-style:none;margin-top:8px}
+.list li{padding:8px 0 8px 26px;position:relative;border-bottom:1px dashed var(--line);color:var(--ink)}
+.list li:last-child{border-bottom:none}
+.list li::before{content:"\271D";position:absolute;left:0;color:var(--gold-dark)}
+.note{margin-top:22px;text-align:center;color:var(--muted);font-size:.92rem}
+
+/* Forms */
+.form-card{max-width:760px;margin:0 auto}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+label{font-weight:600;font-size:.92rem;color:var(--green-dark)}
+label .req{color:var(--red)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{
+  width:100%;padding:11px 12px;border:1.5px solid #cfd8d3;border-radius:9px;font-size:.98rem;background:#fff;color:var(--ink);
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(15,76,58,.15)}
+textarea{min-height:110px;resize:vertical}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--red)}
+.err{color:var(--red);font-size:.82rem;min-height:1em}
+.form-actions{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+.alert{margin-top:16px;padding:13px 16px;border-radius:10px;font-weight:600;display:none}
+.alert.show{display:block}
+.alert.ok{background:#e3f4ea;color:#14633a;border:1px solid #a9dcc0}
+.alert.bad{background:#fbe6e7;color:var(--red);border:1px solid #efb7ba}
+
+/* Ticket */
+.ticket{max-width:620px;margin:0 auto;background:#fff;border:2px dashed var(--gold-dark);border-radius:18px;padding:30px;box-shadow:var(--shadow)}
+.ticket-head{text-align:center;margin-bottom:18px}
+.ticket-head .tick{width:58px;height:58px;border-radius:50%;background:#e3f4ea;color:#14633a;font-size:2rem;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.ticket-head h2{color:var(--green)}
+.ticket-head p{color:var(--muted)}
+.ticket-id-box{background:var(--green);color:#fff;border-radius:12px;text-align:center;padding:14px;margin-bottom:18px}
+.ticket-id-box small{display:block;color:#cfe3db;font-size:.8rem}
+.ticket-id-box strong{font-size:1.9rem;letter-spacing:3px;color:var(--gold)}
+.ticket-table{width:100%;border-collapse:collapse}
+.ticket-table td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.ticket-table td:first-child{color:var(--muted);width:42%}
+.ticket-table td:last-child{font-weight:600;word-break:break-word}
+
+/* Records */
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar .count{font-weight:700;color:var(--green)}
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+table.records{width:100%;border-collapse:collapse;min-width:960px;font-size:.9rem}
+table.records th{background:var(--green);color:#fff;text-align:left;padding:11px 10px;white-space:nowrap}
+table.records td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.records tr:nth-child(even) td{background:#f8faf9}
+.empty{text-align:center;color:var(--muted);padding:34px 10px}
+.mono{font-family:ui-monospace,Consolas,Menlo,monospace;font-weight:700;color:var(--green)}
+
+/* Footer */
+footer.site-footer{background:var(--green-dark);color:#bcd3ca;text-align:center;padding:22px 16px;font-size:.9rem}
+footer.site-footer button{background:none;border:none;color:var(--gold);text-decoration:underline;font-size:.9rem;margin:0 6px}
+
+/* Toast */
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(30px);background:#222;color:#fff;padding:11px 20px;border-radius:10px;opacity:0;pointer-events:none;transition:all .25s;z-index:100;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Responsive */
+@media (max-width:900px){
+  .grid-3{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+  .nav-toggle{display:block}
+  nav.main-nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding-bottom:8px}
+  nav.main-nav.open{display:flex}
+  .nav-btn{text-align:left}
+  .lang-toggle{align-self:flex-start;margin:6px 0 0}
+  .hero h1{font-size:1.8rem}
+}
+@media (max-width:600px){
+  .form-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr}
+  .stat{border-right:none;border-bottom:1px solid var(--line)}
+  .stat:last-child{border-bottom:none}
+}
+@media print{
+  header.site-header,footer.site-footer,.no-print,#toast{display:none !important}
+  body{background:#fff}
+  .ticket{box-shadow:none}
+}
+</style>
 </head>
 <body>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <button type="button" class="brand" data-page="home">
-                <div class="brand-icon">ወ</div>
-                <span class="brand-text" data-i18n="brand_name">ወንጂ ፍሬ ሃይማኖት ሰ/ት/ቤት</span>
-            </button>
-
-            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
-
-            <ul class="nav-links" id="navLinks">
-                <li><button type="button" class="nav-item active" data-target="home" data-page="home" data-i18n="nav_home">መነሻ</button></li>
-                <li><button type="button" class="nav-item" data-target="about" data-page="about" data-i18n="nav_about">ስለ እኛ</button></li>
-                <li><button type="button" class="nav-item" data-target="departments" data-page="departments" data-i18n="nav_departments">ክፍላት</button></li>
-                <li><button type="button" class="nav-item" data-target="lessons" data-page="lessons" data-i18n="nav_lessons">ትምህርቶች</button></li>
-                <li><button type="button" class="nav-item" data-target="events" data-page="events" data-i18n="nav_events">መርሐ ግብራት</button></li>
-                <li><button type="button" class="nav-item" data-target="contact" data-page="contact" data-i18n="nav_contact">ያግኙን</button></li>
-                <li><button type="button" class="nav-item" data-target="admin" data-page="admin" data-i18n="nav_admin">መዝገብ ቤት</button></li>
-                <li><button type="button" class="nav-item btn-nav-reg" data-target="register" data-page="register" data-i18n="nav_register">ይመዝገቡ</button></li>
-                <li><button type="button" class="lang-btn" id="langToggleBtn" data-i18n="lang_toggle">English</button></li>
-            </ul>
-        </div>
+<header class="site-header">
+  <div class="header-inner">
+    <button type="button" class="brand" data-page="home" aria-label="Home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0a3629"/><path d="M28 10h8v14h14v8H36v22h-8V32H14v-8h14z" fill="#e0b04a"/></svg>
+      <span data-i18n="site_name">Wonji Fre Haymanot Sunday School</span>
+    </button>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu">&#9776;</button>
+    <nav class="main-nav" id="mainNav">
+      <button type="button" class="nav-btn active" data-page="home" data-i18n="nav_home">Home</button>
+      <button type="button" class="nav-btn" data-page="about" data-i18n="nav_about">About</button>
+      <button type="button" class="nav-btn" data-page="departments" data-i18n="nav_departments">Departments</button>
+      <button type="button" class="nav-btn" data-page="lessons" data-i18n="nav_lessons">Lessons</button>
+      <button type="button" class="nav-btn" data-page="events" data-i18n="nav_events">Events</button>
+      <button type="button" class="nav-btn" data-page="contact" data-i18n="nav_contact">Contact</button>
+      <button type="button" class="nav-btn" data-page="admin" data-i18n="nav_admin">Records</button>
+      <button type="button" class="nav-btn" data-page="register" data-i18n="nav_register">Register</button>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="am">አማርኛ</button>
+        <button type="button" class="lang-btn active" data-lang="en">English</button>
+      </div>
     </nav>
+  </div>
+</header>
 
-    <!-- 1. HOME -->
-[12/14/2026 11:45 PM] Asir: <section id="page-home" class="page-view active">
-        <header class="hero">
-            <div class="hero-content">
-                <div class="hero-badge" data-i18n="hero_badge">የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተክርስቲያን</div>
-                <h1 data-i18n="hero_title">ወንጂ ፍሬ ሃይማኖት ሰንበት ትምህርት ቤት</h1>
-                <p data-i18n="hero_subtitle">በሃይማኖት የጸና፣ በምግባር የቀና እና ቤተክርስቲያንን የሚያገለግል ትውልድ ለማፍራት በጋራ እንተጋለን።</p>
-                <div class="hero-buttons">
-                    <button type="button" class="btn btn-primary" data-page="register" data-i18n="hero_btn_reg">አሁኑኑ ይመዝገቡ</button>
-                    <button type="button" class="btn btn-outline" data-page="departments" data-i18n="hero_btn_learn">ክፍላትን ይመልከቱ</button>
-                </div>
-            </div>
-        </header>
+<main>
 
-        <div class="main-container">
-            <div class="stats-bar">
-                <div class="stat-item">
-                    <h4>4+</h4>
-                    <span data-i18n="stat_1">የአገልግሎት ክፍላት</span>
-                </div>
-                <div class="stat-item">
-                    <h4>KG - 12+</h4>
-                    <span data-i18n="stat_2">የትምህርት እርከኖች</span>
-                </div>
-                <div class="stat-item">
-                    <h4 data-i18n="stat_3_val">እሁድ</h4>
-                    <span data-i18n="stat_3">መደበኛ የትምህርት ቀን</span>
-                </div>
-            </div>
+<!-- HOME -->
+<section class="page active" id="page-home">
+  <div class="hero">
+    <div class="container">
+      <span class="badge" data-i18n="hero_badge">Ethiopian Orthodox Tewahedo Church</span>
+      <h1 data-i18n="site_name">Wonji Fre Haymanot Sunday School</h1>
+      <p class="lead" data-i18n="hero_text">A Sunday School where children and youth grow in faith, learn the teachings of the Church, and serve their community in love.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-gold" data-page="register" data-i18n="hero_cta1">Register a Student</button>
+        <button type="button" class="btn btn-ghost" data-page="about" data-i18n="hero_cta2">About Us</button>
+      </div>
+    </div>
+  </div>
 
-            <div style="margin-top: 48px;">
-                <div class="section-header">
-                    <h2 data-i18n="home_pillars_title">ዋና ዋና የአገልግሎት ዘርፎች</h2>
-                    <p data-i18n="home_pillars_sub">ሰንበት ትምህርት ቤታችን ለሕፃናት፣ ለወጣቶች እና ለጎልማሶች የሚሰጣቸው መንፈሳዊ አገልግሎቶች።</p>
-                </div>
+  <div class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat"><div class="num">4+</div><div class="lbl" data-i18n="stat1_label">Service Departments</div></div>
+        <div class="stat"><div class="num">KG - 12+</div><div class="lbl" data-i18n="stat2_label">Grade Levels</div></div>
+        <div class="stat"><div class="num" data-i18n="stat3_num">Sunday</div><div class="lbl" data-i18n="stat3_label">Regular Study Day</div></div>
+      </div>
+    </div>
+  </div>
 
-                <div class="grid-3">
-                    <div class="card gold-top">
-                        <span class="card-tag" data-i18n="tag_edu">ትምህርት</span>
-                        <h3 data-i18n="card1_title">መንፈሳዊ ትምህርት</h3>
-                        <p data-i18n="card1_desc">ለሕፃናት፣ ለወጣቶች እና ለጎልማሶች በየደረጃው የተዘጋጀ ተከታታይ የቤተክርስቲያን ትምህርት እና ሥርዓተ ቤተክርስቲያን።</p>
-                    </div>
-                    <div class="card">
-                        <span class="card-tag" data-i18n="tag_choir">ዝማሬ</span>
-                        <h3 data-i18n="card2_title">ዝማሬ እና ኪነ-ጥበብ</h3>
-                        <p data-i18n="card2_desc">መንፈሳዊ መዝሙራትን፣ ወረብን እና የቤተክርስቲያን ትውፊታዊ ዜማዎችን መማር እና በበዓላት ማገልገል።</p>
-                    </div>
-                    <div class="card gold-top">
-                        <span class="card-tag" data-i18n="tag_charity">አገልግሎት</span>
-                        <h3 data-i18n="card3_title">በጎ አድራጎት እና አገልግሎት</h3>
-                        <p data-i18n="card3_desc">በቤተክርስቲያን እና በማኅበረሰቡ ውስጥ በበጎ ፈቃድ አገልግሎት በመሳተፍ ፍቅርን በተግባር መግለጽ።</p>
-                    </div>
-                </div>
-            </div>
+  <div class="section">
+    <div class="container">
+      <h2 class="sec-title" data-i18n="pillars_title">Our Core Pillars</h2>
+      <div class="sec-title-bar"></div>
+      <div class="grid grid-3">
+        <div class="card accent">
+          <div class="icon">&#128214;</div>
+          <h3 data-i18n="p1_title">Spiritual Education</h3>
+          <p data-i18n="p1_text">Structured lessons in faith, Scripture and Christian living for every grade level.</p>
         </div>
-    </section>
-
-    <!-- 2. ABOUT -->
-    <section id="page-about" class="page-view">
-        <div class="main-container">
-            <div class="section-header">
-                <h2 data-i18n="about_title">ስለ ወንጂ ፍሬ ሃይማኖት ሰንበት ትምህርት ቤት</h2>
-                <p data-i18n="about_sub">ራዕያችን፣ ተልዕኳችን እና መንፈሳዊ ዓላማችን።</p>
-            </div>
-            <div class="grid-2">
-                <div class="card gold-top">
-                    <h3 data-i18n="mission_title">ተልዕኳችን (Mission)</h3>
-                    <p data-i18n="mission_desc">ሕፃናትና ወጣቶች የኦርቶዶክስ ተዋሕዶ ሃይማኖታቸውን ዶግማ፣ ቀኖና እና ትውፊት በሚገባ ተምረው በምግባር የታነጹ ዜጎች እንዲሆኑ ማስተማርና ማብቃት ነው።</p>
-                </div>
-                <div class="card">
-                    <h3 data-i18n="vision_title">ራዕያችን (Vision)</h3>
-                    <p data-i18n="vision_desc">በእውቀት የበለጸገ፣ ቤተክርስቲያኑን የሚወድ እና ለትውልድ የሚተርፍ መንፈሳዊ ማኅበረሰብ ተገንብቶ ማየት።</p>
-                </div>
-            </div>
+        <div class="card accent">
+          <div class="icon">&#127925;</div>
+          <h3 data-i18n="p2_title">Choir &amp; Sacred Hymns</h3>
+          <p data-i18n="p2_text">Learning and offering the sacred hymns and spiritual songs of the Church.</p>
         </div>
-    </section>
-
-    <!-- 3. DEPARTMENTS -->
-[12/14/2026 11:45 PM] Asir: <section id="page-departments" class="page-view">
-        <div class="main-container">
-            <div class="section-header">
-                <h2 data-i18n="dept_title">የሰንበት ትምህርት ቤቱ ክፍላት</h2>
-                <p data-i18n="dept_sub">ተማሪዎች እንደ ዝንባሌያቸው እና ዕድሜያቸው የሚሳተፉባቸው የአገልግሎት ክፍላት።</p>
-            </div>
-            <div class="grid-2">
-                <div class="card gold-top">
-                    <h3 data-i18n="dept1_name">ትምህርት ክፍል</h3>
-                    <p data-i18n="dept1_desc">የመጽሐፍ ቅዱስ ጥናት፣ ትምህርተ ሃይማኖት፣ የቤተክርስቲያን ታሪክ እና ክርስቲያናዊ ሥነ-ምግባር ትምህርቶችን ያዘጋጃል።</p>
-                </div>
-                <div class="card">
-                    <h3 data-i18n="dept2_name">መዝሙር እና ሥነ-ጥበብ ክፍል</h3>
-                    <p data-i18n="dept2_desc">የመዝሙር ጥናት፣ የበገና እና የከበሮ አመታት ስልጠና እንዲሁም መንፈሳዊ ሥነ-ጽሑፎችን ያቀርባል።</p>
-                </div>
-            </div>
+        <div class="card accent">
+          <div class="icon">&#129309;</div>
+          <h3 data-i18n="p3_title">Charity &amp; Fellowship</h3>
+          <p data-i18n="p3_text">Caring for those in need and building a loving community of believers.</p>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- 4. LESSONS -->
-    <section id="page-lessons" class="page-view">
-        <div class="main-container">
-            <div class="section-header">
-                <h2 data-i18n="lessons_title">መንፈሳዊ ትምህርቶች</h2>
-                <p data-i18n="lessons_sub">በየደረጃው የሚሰጡ ዋና ዋና የትምህርት ዓይነቶች።</p>
-            </div>
-            <div class="grid-3">
-                <div class="card">
-                    <span class="card-tag">ደረጃ 1</span>
-                    <h3 data-i18n="les1_title">ትምህርተ ሃይማኖት</h3>
-                    <p data-i18n="les1_desc">አምስቱ አዕማደ ምሥጢራት፣ የቤተክርስቲያን እምነት መሠረቶች እና የጸሎት ትርጓሜ።</p>
-                </div>
-                <div class="card gold-top">
-                    <span class="card-tag">ደረጃ 2</span>
-                    <h3 data-i18n="les2_title">የመጽሐፍ ቅዱስ ጥናት</h3>
-                    <p data-i18n="les2_desc">የብሉይ ኪዳን እና የሐዲስ ኪዳን መጻሕፍት ይዘት፣ ታሪክ እና መንፈሳዊ መልዕክት።</p>
-                </div>
-                <div class="card">
-                    <span class="card-tag">ደረጃ 3</span>
-                    <h3 data-i18n="les3_title">ሥርዓተ ቤተክርስቲያን</h3>
-                    <p data-i18n="les3_desc">የቅዳሴ ሥርዓት፣ የአጽዋማት እና የበዓላት አከባበር እንዲሁም ክርስቲያናዊ ሕይወት።</p>
-                </div>
-            </div>
+<!-- ABOUT -->
+<section class="page" id="page-about">
+  <div class="page-head">
+    <div class="container">
+      <h1 data-i18n="about_title">About Us</h1>
+      <p data-i18n="about_text">Wonji Fre Haymanot Sunday School brings together students, teachers and parents in Wonji to learn, pray and serve together.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        <div class="card mv-card">
+          <div class="icon">&#127919;</div>
+          <h3 data-i18n="mission_title">Our Mission</h3>
+          <p data-i18n="mission_text">To teach children and youth the Orthodox Christian faith, nurture moral character, and prepare them to serve the Church and society.</p>
         </div>
-    </section>
-
-    <!-- 5. EVENTS -->
-    <section id="page-events" class="page-view">
-        <div class="main-container">
-            <div class="section-header">
-                <h2 data-i18n="events_title">ሳምንታዊ መርሐ ግብራት</h2>
-                <p data-i18n="events_sub">የሰንበት ትምህርት ቤቱ መደበኛ የትምህርት እና የአገልግሎት ሰዓታት።</p>
-            </div>
-            <div class="grid-2">
-                <div class="card gold-top">
-                    <span class="card-tag" data-i18n="ev1_day">ዘወትር እሁድ ጠዋት</span>
-                    <h3 data-i18n="ev1_title">መደበኛ የሕፃናት እና ወጣቶች ትምህርት</h3>
-                    <p data-i18n="ev1_desc">ከቅዳሴ በኋላ ከጠዋቱ 3፡00 እስከ 5፡30 ድረስ በየክፍሉ መደበኛ ትምህርት እና መዝሙር ይሰጣል።</p>
-                </div>
-                <div class="card">
-                    <span class="card-tag" data-i18n="ev2_day">ዘወትር ቅዳሜ ከሰዓት</span>
-                    <h3 data-i18n="ev2_title">የመዝሙር ጥናት እና የክፍላት ውይይት</h3>
-                    <p data-i18n="ev2_desc">ከቀኑ 9፡00 እስከ 11፡30 ድረስ የመዝሙር ልምምድ እና የአገልግሎት ክፍላት ዝግጅት ይደረጋል።</p>
-                </div>
-            </div>
+        <div class="card mv-card">
+          <div class="icon">&#127775;</div>
+          <h3 data-i18n="vision_title">Our Vision</h3>
+          <p data-i18n="vision_text">A generation grounded in faith, knowledge and love, serving God and neighbor with a faithful heart.</p>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- 6. CONTACT -->
-    <section id="page-contact" class="page-view">
-        <div class="main-container">
-            <div class="section-header">
-                <h2 data-i18n="contact_title">ያግኙን (Contact Us)</h2>
-                <p data-i18n="contact_sub">ማንኛውም ጥያቄ ወይም አስተያየት ካለዎት በቀጥታ መልዕክት ይላኩልን።</p>
-            </div>
-            <div class="form-card">
-                <form id="contactForm">
-                    <div class="form-group">
-                        <label><span data-i18n="lbl_sender_name">ሙሉ ስም</span> <span class="req">*</span></label>
-                        <input type="text" id="contactName" required>
-[12/14/2026 11:45 PM] Asir: </div>
-                    <div class="form-group">
-                        <label><span data-i18n="lbl_sender_phone">ስልክ ቁጥር</span> <span class="req">*</span></label>
-                        <input type="tel" id="contactPhone" placeholder="09..." required>
-                    </div>
-                    <div class="form-group">
-                        <label><span data-i18n="lbl_message">መልዕክት</span> <span class="req">*</span></label>
-                        <textarea id="contactMsg" rows="4" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-blue" data-i18n="btn_send_msg">መልዕክት ላክ</button>
-                </form>
-                <div id="contactSuccess" style="display:none; margin-top:16px; padding:14px; background:#ecfdf5; color:#065f46; border-radius:8px; text-align:center; font-weight:600;">
-                    ✅ መልዕክትዎ በተሳካ ሁኔታ ተመዝግቧል። እናመሰግናለን!
-                </div>
-            </div>
+<!-- DEPARTMENTS -->
+<section class="page" id="page-departments">
+  <div class="page-head">
+    <div class="container">
+      <h1 data-i18n="dept_title">Our Departments</h1>
+      <p data-i18n="dept_intro">Each department serves a part of the Sunday School's life and mission.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        <div class="card accent">
+          <div class="icon">&#128218;</div>
+          <h3 data-i18n="d1_title">Education Department</h3>
+          <p data-i18n="d1_text">Organizes classes by grade level, trains Sunday School teachers, and prepares lesson plans on faith and Scripture.</p>
         </div>
-    </section>
-
-    <!-- 7. REGISTER -->
-    <section id="page-register" class="page-view">
-        <div class="main-container">
-            <div class="section-header">
-                <h2 data-i18n="reg_page_title">የተማሪዎች ኦንላይን የምዝገባ ቅጽ</h2>
-                <p data-i18n="reg_page_sub">እባክዎን ትክክለኛ መረጃዎን በመሙላት የምዝገባ መለያ ቁጥር (Ticket) ይውሰዱ።</p>
-            </div>
-
-            <div class="form-card">
-                <div id="formContainer">
-                    <form id="regForm">
-                        <div class="form-section-title" data-i18n="sec_student">1. የተማሪው/ዋ መረጃ</div>
-                        <div class="form-grid">
-                            <div class="form-group full-width">
-                                <label for="fullName"><span data-i18n="lbl_fullname">ሙሉ ስም ከነአያት</span> <span class="req">*</span></label>
-                                <input type="text" id="fullName" placeholder="ለምሳሌ፡ አበበ ከበደ ዳምጤ" required>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="christianName" data-i18n="lbl_christian">የክርስትና ስም</label>
-                                <input type="text" id="christianName" placeholder="ለምሳሌ፡ ገብረ ሚካኤል">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="gender"><span data-i18n="lbl_gender">ጾታ</span> <span class="req">*</span></label>
-                                <select id="gender" required>
-                                    <option value="" data-i18n="opt_select">ይምረጡ...</option>
-                                    <option value="ወንድ / Male" data-i18n="opt_male">ወንድ</option>
-                                    <option value="ሴት / Female" data-i18n="opt_female">ሴት</option>
-                                </select>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="age"><span data-i18n="lbl_age">ዕድሜ</span> <span class="req">*</span></label>
-                                <input type="number" id="age" min="4" max="99" placeholder="ዕድሜ" required>
-                            </div>
-
-                            <div class="form-group full-width">
-                                <label for="grade"><span data-i18n="lbl_grade">የመደበኛ ትምህርት ክፍል</span> <span class="req">*</span></label>
-                                <select id="grade" required>
-                                    <option value="" data-i18n="opt_select">ይምረጡ...</option>
-                                    <option value="KG / ቅድመ መደበኛ">KG / ቅድመ መደበኛ</option>
-                                    <option value="1ኛ - 4ኛ ክፍል">1ኛ - 4ኛ ክፍል</option>
-                                    <option value="5ኛ - 8ኛ ክፍል">5ኛ - 8ኛ ክፍል</option>
-[12/14/2026 11:45 PM] Asir: <option value="9ኛ - 12ኛ ክፍል">9ኛ - 12ኛ ክፍል</option>
-                                    <option value="ዩኒቨርሲቲ / ኮሌጅ">ዩኒቨርሲቲ / ኮሌጅ</option>
-                                    <option value="ሌላ / ሰራተኛ">ሌላ / ሰራተኛ</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="form-section-title" data-i18n="sec_guardian">2. የወላጅ / የቅርብ ተጠሪ መረጃ</div>
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label for="parentName"><span data-i18n="lbl_parent_name">የወላጅ ወይም አሳዳጊ ስም</span> <span class="req">*</span></label>
-                                <input type="text" id="parentName" required>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="parentPhone"><span data-i18n="lbl_parent_phone">የወላጅ ስልክ ቁጥር</span> <span class="req">*</span></label>
-                                <input type="tel" id="parentPhone" placeholder="09..." required>
-                            </div>
-                        </div>
-
-                        <button type="submit" id="submitBtn" class="btn btn-blue" data-i18n="btn_submit_reg">ምዝገባውን አጠናቅቅ</button>
-                    </form>
-                </div>
-
-                <!-- Confirmation Ticket -->
-                <div class="ticket-box" id="ticketBox">
-                    <div class="ticket-title" data-i18n="ticket_success">✅ ምዝገባዎ በተሳካ ሁኔታ ተጠናቋል!</div>
-                    <p style="text-align:center; color:#475569; margin-bottom:16px;" data-i18n="ticket_note">ይህንን የምዝገባ መለያ ቁጥር ይያዙ ወይም ስክሪንሾት ያንሱ።</p>
-                    <div id="ticketDetails"></div>
-                    <div style="text-align:center; margin-top:22px;">
-                        <button type="button" class="btn btn-primary" id="newRegBtn" data-i18n="btn_new_reg">ሌላ ተማሪ መዝግብ</button>
-                    </div>
-                </div>
-            </div>
+        <div class="card accent">
+          <div class="icon">&#127932;</div>
+          <h3 data-i18n="d2_title">Choir &amp; Sacred Arts Department</h3>
+          <p data-i18n="d2_text">Trains members in sacred hymns, spiritual songs and church arts, and serves during services and feast days.</p>
         </div>
-    </section>
-
-    <!-- 8. RECORDS -->
-    <section id="page-admin" class="page-view">
-        <div class="main-container">
-            <div class="section-header">
-                <h2 data-i18n="admin_title">የተመዘገቡ ተማሪዎች መዝገብ</h2>
-                <p data-i18n="admin_sub">በዚህ ስልክ/ኮምፒውተር የተመዘገቡ ተማሪዎች ዝርዝር።</p>
-            </div>
-
-            <div style="margin-bottom: 20px; text-align: right;">
-                <button type="button" class="btn btn-primary" id="exportCsvBtn" data-i18n="btn_export">ወደ Excel (CSV) አውርድ</button>
-            </div>
-
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Ticket ID</th>
-                            <th>ሙሉ ስም</th>
-                            <th>ጾታ / ዕድሜ</th>
-                            <th>ክፍል</th>
-                            <th>የወላጅ ስምና ስልክ</th>
-                        </tr>
-                    </thead>
-                    <tbody id="recordsTableBody">
-                    </tbody>
-                </table>
-            </div>
+        <div class="card accent">
+          <div class="icon">&#10084;</div>
+          <h3 data-i18n="d3_title">Charity &amp; Fellowship Department</h3>
+          <p data-i18n="d3_text">Supports families and members in need and organizes fellowship activities.</p>
         </div>
-    </section>
+        <div class="card accent">
+          <div class="icon">&#127970;</div>
+          <h3 data-i18n="d4_title">Youth &amp; Outreach Department</h3>
+          <p data-i18n="d4_text">Engages young people in service, mentoring and community outreach.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Footer -->
-    <footer>
-        <p data-i18n="footer_text">© 2026 ወንጂ ፍሬ ሃይማኖት ሰንበት ትምህርት ቤት። መብቱ በህግ የተጠበቀ ነው።</p>
-    </footer>
+<!-- LESSONS -->
+<section class="page" id="page-lessons">
+  <div class="page-head">
+    <div class="container">
+      <h1 data-i18n="lessons_title">Spiritual Curriculum</h1>
+      <p data-i18n="lessons_intro">A balanced program that grows with the student from kindergarten to adulthood.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div class="grid grid-3">
+        <div class="card accent">
+          <div class="icon">&#9961;</div>
+          <h3 data-i18n="l1_title">Doctrine of Faith</h3>
+          <p data-i18n="l1_text">The Holy Trinity, the Creed, the sacraments and the foundations of Orthodox belief.</p>
+        </div>
+        <div class="card accent">
+          <div class="icon">&#128220;</div>
+          <h3 data-i18n="l2_title">Holy Scripture Study</h3>
+          <p data-i18n="l2_text">Reading and understanding the Old and New Testaments, stories of the saints and the Psalms.</p>
+        </div>
+        <div class="card accent">
+          <div class="icon">&#9962;</div>
+          <h3 data-i18n="l3_title">Church Order &amp; Liturgy</h3>
+          <p data-i18n="l3_text">Church feasts and fasts, prayer, worship etiquette and the order of the Divine Liturgy.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <script>
-        (function () {
-            const translations = {
-                am: {
-                    brand_name: "ወንጂ ፍሬ ሃይማኖት ሰ/ት/ቤት",
-                    nav_home: "መነሻ",
-                    nav_about: "ስለ እኛ",
-                    nav_departments: "ክፍላት",
-                    nav_lessons: "ትምህርቶች",
-                    nav_events: "መርሐ ግብራት",
-                    nav_contact: "ያግኙን",
-                    nav_admin: "መዝገብ ቤት",
-                    nav_register: "ይመዝገቡ",
-                    lang_toggle: "English",
-[12/14/2026 11:45 PM] Asir: hero_badge: "የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተክርስቲያን",
-                    hero_title: "ወንጂ ፍሬ ሃይማኖት ሰንበት ትምህርት ቤት",
-                    hero_subtitle: "በሃይማኖት የጸና፣ በምግባር የቀና እና ቤተክርስቲያንን የሚያገለግል ትውልድ ለማፍራት በጋራ እንተጋለን።",
-                    hero_btn_reg: "አሁኑኑ ይመዝገቡ",
-                    hero_btn_learn: "ክፍላትን ይመልከቱ",
+<!-- EVENTS -->
+<section class="page" id="page-events">
+  <div class="page-head">
+    <div class="container">
+      <h1 data-i18n="events_title">Weekly Schedule</h1>
+      <p data-i18n="events_intro">Join us each week for study, worship and fellowship.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        <div class="card accent">
+          <h3 data-i18n="sch_sun_title">Sunday Morning</h3>
+          <ul class="list">
+            <li data-i18n="sch_sun_1">Opening prayer and hymns</li>
+            <li data-i18n="sch_sun_2">Grade-level classes</li>
+            <li data-i18n="sch_sun_3">Closing prayer and announcements</li>
+          </ul>
+        </div>
+        <div class="card accent">
+          <h3 data-i18n="sch_sat_title">Saturday Afternoon</h3>
+          <ul class="list">
+            <li data-i18n="sch_sat_1">Choir rehearsal</li>
+            <li data-i18n="sch_sat_2">Teachers' preparation and meetings</li>
+            <li data-i18n="sch_sat_3">Charity and fellowship activities</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note" data-i18n="sch_note">Exact times may be adjusted by the school; please confirm through the Contact page.</p>
+    </div>
+  </div>
+</section>
 
-                    stat_1: "የአገልግሎት ክፍላት",
-                    stat_2: "የትምህርት እርከኖች",
-                    stat_3_val: "እሁድ",
-                    stat_3: "መደበኛ የትምህርት ቀን",
+<!-- CONTACT -->
+<section class="page" id="page-contact">
+  <div class="page-head">
+    <div class="container">
+      <h1 data-i18n="contact_title">Contact Us</h1>
+      <p data-i18n="contact_intro">Send us a message and we will reply as soon as we can.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        <div class="card form-card" style="max-width:none">
+          <form id="contactForm" novalidate>
+            <div class="form-grid">
+              <div class="field full">
+                <label for="cName"><span data-i18n="c_name">Full Name</span> <span class="req">*</span></label>
+                <input type="text" id="cName" name="cName" autocomplete="name">
+                <span class="err" data-err="cName"></span>
+              </div>
+              <div class="field full">
+                <label for="cEmail"><span data-i18n="c_email">Email</span> <span class="req">*</span></label>
+                <input type="email" id="cEmail" name="cEmail" autocomplete="email">
+                <span class="err" data-err="cEmail"></span>
+              </div>
+              <div class="field full">
+                <label for="cMessage"><span data-i18n="c_message">Message</span> <span class="req">*</span></label>
+                <textarea id="cMessage" name="cMessage"></textarea>
+                <span class="err" data-err="cMessage"></span>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-green" data-i18n="c_send">Send Message</button>
+            </div>
+            <div class="alert ok" id="contactOk" role="status" data-i18n="contact_ok">Thank you! Your message has been received.</div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="icon">&#128205;</div>
+          <h3 data-i18n="loc_title">Location</h3>
+          <p data-i18n="loc_text">Wonji, Oromia, Ethiopia</p>
+          <div style="height:14px"></div>
+          <div class="icon">&#128337;</div>
+          <h3 data-i18n="sch_sun_title">Sunday Morning</h3>
+          <p data-i18n="loc_hint">Visit us on Sunday for classes, or register a student online.</p>
+          <div style="height:16px"></div>
+          <button type="button" class="btn btn-gold" data-page="register" data-i18n="hero_cta1">Register a Student</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-                    home_pillars_title: "ዋና ዋና የአገልግሎት ዘርፎች",
-                    home_pillars_sub: "ሰንበት ትምህርት ቤታችን ለሕፃናት፣ ለወጣቶች እና ለጎልማሶች የሚሰጣቸው መንፈሳዊ አገልግሎቶች።",
-                    tag_edu: "ትምህርት",
-                    card1_title: "መንፈሳዊ ትምህርት",
-                    card1_desc: "ለሕፃናት፣ ለወጣቶች እና ለጎልማሶች በየደረጃው የተዘጋጀ ተከታታይ የቤተክርስቲያን ትምህርት እና ሥርዓተ ቤተክርስቲያን።",
-                    tag_choir: "ዝማሬ",
-                    card2_title: "ዝማሬ እና ኪነ-ጥበብ",
-                    card2_desc: "መንፈሳዊ መዝሙራትን፣ ወረብን እና የቤተክርስቲያን ትውፊታዊ ዜማዎችን መማር እና በበዓላት ማገልገል።",
-                    tag_charity: "አገልግሎት",
-                    card3_title: "በጎ አድራጎት እና አገልግሎት",
-                    card3_desc: "በቤተክርስቲያን እና በማኅበረሰቡ ውስጥ በበጎ ፈቃድ አገልግሎት በመሳተፍ ፍቅርን በተግባር መግለጽ።",
+<!-- RECORDS / ADMIN -->
+<section class="page" id="page-admin">
+  <div class="page-head">
+    <div class="container">
+      <h1 data-i18n="rec_title">Registration Records</h1>
+      <p data-i18n="rec_intro">Registrations saved in this browser.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
+      <div class="toolbar">
+        <div class="count"><span data-i18n="rec_total">Total registrations:</span> <span id="recCount">0</span></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="btn btn-green btn-sm" id="exportBtn" data-i18n="rec_export">Export CSV</button>
+          <button type="button" class="btn btn-danger btn-sm" id="clearBtn" data-i18n="rec_clear">Clear All</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="records">
+          <thead>
+            <tr>
+              <th data-i18n="th_no">#</th>
+              <th data-i18n="th_ticket">Ticket ID</th>
+              <th data-i18n="th_student">Student</th>
+              <th data-i18n="th_age">Age</th>
+              <th data-i18n="th_gender">Gender</th>
+              <th data-i18n="th_grade">Grade</th>
+              <th data-i18n="th_guardian">Guardian</th>
+              <th data-i18n="th_phone">Phone</th>
+              <th data-i18n="th_address">Address</th>
+              <th data-i18n="th_dept">Department</th>
+              <th data-i18n="th_date">Registered</th>
+              <th data-i18n="th_action">Action</th>
+            </tr>
+          </thead>
+          <tbody id="recBody"></tbody>
+        </table>
+        <div class="empty" id="recEmpty" data-i18n="rec_empty">No registrations yet.</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-                    about_title: "ስለ ወንጂ ፍሬ ሃይማኖት ሰንበት ትምህርት ቤት",
-                    about_sub: "ራዕያችን፣ ተልዕኳችን እና መንፈሳዊ ዓላማችን።",
-                    mission_title: "ተልዕኳችን (Mission)",
-                    mission_desc: "ሕፃናትና ወጣቶች የኦርቶዶክስ ተዋሕዶ ሃይማኖታቸውን ዶግማ፣ ቀኖና እና ትውፊት በሚገባ ተምረው በምግባር የታነጹ ዜጎች እንዲሆኑ ማስተማርና ማብቃት ነው።",
-                    vision_title: "ራዕያችን (Vision)",
-                    vision_desc: "በእውቀት የበለጸገ፣ ቤተክርስቲያኑን የሚወድ እና ለትውልድ የሚተርፍ መንፈሳዊ ማኅበረሰብ ተገንብቶ ማየት።",
+<!-- REGISTER -->
+<section class="page" id="page-register">
+  <div class="page-head">
+    <div class="container">
+      <h1 data-i18n="reg_title">Student Registration</h1>
+      <p data-i18n="reg_intro">Fill in the form below to register a student. Fields marked with * are required.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="container">
 
-                    dept_title: "የሰንበት ትምህርት ቤቱ ክፍላት",
-                    dept_sub: "ተማሪዎች እንደ ዝንባሌያቸው እና ዕድሜያቸው የሚሳተፉባቸው የአገልግሎት ክፍላት።",
-                    dept1_name: "ትምህርት ክፍል",
-                    dept1_desc: "የመጽሐፍ ቅዱስ ጥናት፣ ትምህርተ ሃይማኖት፣ የቤተክርስቲያን ታሪክ እና ክርስቲያናዊ ሥነ-ምግባር ትምህርቶችን ያዘጋጃል።",
-                    dept2_name: "መዝሙር እና ሥነ-ጥበብ ክፍል",
-                    dept2_desc: "የመዝሙር ጥናት፣ የበገና እና የከበሮ አመታት ስልጠና እንዲሁም መንፈሳዊ ሥነ-ጽሑፎችን ያቀርባል።",
+      <div class="card form-card" id="regFormCard">
+        <form id="regForm" novalidate>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="studentName"><span data-i18n="r_student">Student Full Name</span> <span class="req">*</span></label>
+              <input type="text" id="studentName" name="studentName" autocomplete="off">
+              <span class="err" data-err="studentName"></span>
+            </div>
+            <div class="field">
+              <label for="age"><span data-i18n="r_age">Age</span> <span class="req">*</span></label>
+              <input type="number" id="age" name="age" min="3" max="60" inputmode="numeric">
+              <span class="err" data-err="age"></span>
+            </div>
+            <div class="field">
+              <label for="gender"><span data-i18n="r_gender">Gender</span> <span class="req">*</span></label>
+              <select id="gender" name="gender">
+                <option value="" data-i18n="r_select">Select...</option>
+                <option value="male" data-i18n="r_male">Male</option>
+                <option value="female" data-i18n="r_female">Female</option>
+              </select>
+              <span class="err" data-err="gender"></span>
+            </div>
+            <div class="field">
+              <label for="grade"><span data-i18n="r_grade">Grade Level</span> <span class="req">*</span></label>
+              <select id="grade" name="grade">
+                <option value="" data-i18n="r_select">Select...</option>
+                <option value="KG">KG</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="12+">12+</option>
+              </select>
+              <span class="err" data-err="grade"></span>
+            </div>
+            <div class="field">
+              <label for="dept"><span data-i18n="r_dept">Preferred Department</span> <span class="req">*</span></label>
+              <select id="dept" name="dept">
+                <option value="" data-i18n="r_select">Select...</option>
+                <option value="education" data-i18n="r_dept_education">Education Department</option>
+                <option value="choir" data-i18n="r_dept_choir">Choir &amp; Sacred Arts Department</option>
+                <option value="charity" data-i18n="r_dept_charity">Charity &amp; Fellowship Department</option>
+                <option value="youth" data-i18n="r_dept_youth">Youth &amp; Outreach Department</option>
+              </select>
+              <span class="err" data-err="dept"></span>
+            </div>
+            <div class="field">
+              <label for="guardian"><span data-i18n="r_guardian">Parent / Guardian Name</span> <span class="req">*</span></label>
+              <input type="text" id="guardian" name="guardian" autocomplete="off">
+              <span class="err" data-err="guardian"></span>
+            </div>
+            <div class="field">
+              <label for="phone"><span data-i18n="r_phone">Phone Number</span> <span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel">
+              <span class="err" data-err="phone"></span>
+            </div>
+            <div class="field full">
+              <label for="address"><span data-i18n="r_address">Home Address</span> <span class="req">*</span></label>
+              <input type="text" id="address" name="address" autocomplete="street-address">
+              <span class="err" data-err="address"></span>
+            </div>
+            <div class="field full">
+              <label for="notes" data-i18n="r_notes">Additional Notes (optional)</label>
+              <textarea id="notes" name="notes"></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-green" data-i18n="r_submit">Submit Registration</button>
+          </div>
+          <div class="alert bad" id="regAlert" role="alert"></div>
+        </form>
+      </div>
 
-                    lessons_title: "መንፈሳዊ ትምህርቶች",
-                    lessons_sub: "በየደረጃው የሚሰጡ ዋና ዋና የትምህርት ዓይነቶች።",
-                    les1_title: "ትምህርተ ሃይማኖት",
-                    les1_desc: "አምስቱ አዕማደ ምሥጢራት፣ የቤተክርስቲያን እምነት መሠረቶች እና የጸሎት ትርጓሜ።",
-                    les2_title: "የመጽሐፍ ቅዱስ ጥናት",
-                    les2_desc: "የብሉይ ኪዳን እና የሐዲስ ኪዳን መጻሕፍት ይዘት፣ ታሪክ እና መንፈሳዊ መልዕክት።",
-                    les3_title: "ሥርዓተ ቤተክርስቲያን",
-                    les3_desc: "የቅዳሴ ሥርዓት፣ የአጽዋማት እና የበዓላት አከባበር እንዲሁም ክርስቲያናዊ ሕይወት።",
+      <div class="ticket" id="regTicket" style="display:none">
+        <div class="ticket-head">
+          <div class="tick">&#10003;</div>
+          <h2 data-i18n="ticket_title">Registration Successful</h2>
+          <p data-i18n="ticket_msg">Please keep your Ticket ID and present it on the first Sunday.</p>
+        </div>
+        <div class="ticket-id-box">
+          <small data-i18n="ticket_id">Ticket ID</small>
+          <strong id="ticketIdText">WFH-000000</strong>
+        </div>
+        <table class="ticket-table"><tbody id="ticketBody"></tbody></table>
+        <div class="form-actions no-print" style="justify-content:center">
+          <button type="button" class="btn btn-green" id="registerAgainBtn" data-i18n="ticket_again">Register Another Student</button>
+          <button type="button" class="btn btn-outline" id="printBtn" data-i18n="ticket_print">Print Ticket</button>
+        </div>
+      </div>
 
-                    events_title: "ሳምንታዊ መርሐ ግብራት",
-                    events_sub: "የሰንበት ትምህርት ቤቱ መደበኛ የትምህርት እና የአገልግሎት ሰዓታት።",
-                    ev1_day: "ዘወትር እሁድ ጠዋት",
-                    ev1_title: "መደበኛ የሕፃናት እና ወጣቶች ትምህርት",
-                    ev1_desc: "ከቅዳሴ በኋላ ከጠዋቱ 3፡00 እስከ 5፡30 ድረስ በየክፍሉ መደበኛ ትምህርት እና መዝሙር ይሰጣል።",
-                    ev2_day: "ዘወትር ቅዳሜ ከሰዓት",
-                    ev2_title: "የመዝሙር ጥናት እና የክፍላት ውይይት",
-                    ev2_desc: "ከቀኑ 9፡00 እስከ 11፡30 ድረስ የመዝሙር ልምምድ እና የአገልግሎት ክፍላት ዝግጅት ይደረጋል።",
+    </div>
+  </div>
+</section>
 
-                    contact_title: "ያግኙን (Contact Us)",
-                    contact_sub: "ማንኛውም ጥያቄ ወይም አስተያየት ካለዎት በቀጥታ መልዕክት ይላኩልን።",
-                    lbl_sender_name: "ሙሉ ስም",
-                    lbl_sender_phone: "ስልክ ቁጥር",
-                    lbl_message: "መልዕክት",
-                    btn_send_msg: "መልዕክት ላክ",
+</main>
 
-                    reg_page_title: "የተማሪዎች ኦንላይን የምዝገባ ቅጽ",
-                    reg_page_sub: "እባክዎን ትክክለኛ መረጃዎን በመሙላት የምዝገባ መለያ ቁጥር (Ticket) ይውሰዱ።",
-                    sec_student: "1. የተማሪው/ዋ መረጃ",
-                    lbl_fullname: "ሙሉ ስም ከነአያት",
-                    lbl_christian: "የክርስትና ስም",
-[12/14/2026 11:45 PM] Asir: lbl_gender: "ጾታ",
-                    opt_select: "ይምረጡ...",
-                    opt_male: "ወንድ",
-                    opt_female: "ሴት",
-                    lbl_age: "ዕድሜ",
-                    lbl_grade: "የመደበኛ ትምህርት ክፍል",
-                    sec_guardian: "2. የወላጅ / የቅርብ ተጠሪ መረጃ",
-                    lbl_parent_name: "የወላጅ ወይም አሳዳጊ ስም",
-                    lbl_parent_phone: "የወላጅ ስልክ ቁጥር",
-                    btn_submit_reg: "ምዝገባውን አጠናቅቅ",
+<footer class="site-footer">
+  <div>
+    <button type="button" data-page="home" data-i18n="nav_home">Home</button>
+    <button type="button" data-page="register" data-i18n="nav_register">Register</button>
+    <button type="button" data-page="contact" data-i18n="nav_contact">Contact</button>
+  </div>
+  <div style="margin-top:8px" data-i18n="footer_text">&copy; 2026 Wonji Fre Haymanot Sunday School. All rights reserved.</div>
+</footer>
 
-                    ticket_success: "✅ ምዝገባዎ በተሳካ ሁኔታ ተጠናቋል!",
-                    ticket_note: "ይህንን የምዝገባ መለያ ቁጥር ይያዙ ወይም ስክሪንሾት ያንሱ።",
-                    btn_new_reg: "ሌላ ተማሪ መዝግብ",
+<div id="toast" role="status" aria-live="polite"></div>
 
-                    admin_title: "የተመዘገቡ ተማሪዎች መዝገብ",
-                    admin_sub: "በዚህ ስልክ/ኮምፒውተር የተመዘገቡ ተማሪዎች ዝርዝር።",
-                    btn_export: "ወደ Excel (CSV) አውርድ",
+<script>
+"use strict";
 
-                    footer_text: "© 2026 ወንጂ ፍሬ ሃይማኖት ሰንበት ትምህርት ቤት። መብቱ በህግ የተጠበቀ ነው።"
-                },
-                en: {
-                    brand_name: "Wonji Fre Haymanot S.S.",
-                    nav_home: "Home",
-                    nav_about: "About",
-                    nav_departments: "Departments",
-                    nav_lessons: "Lessons",
-                    nav_events: "Events",
-                    nav_contact: "Contact",
-                    nav_admin: "Records",
-                    nav_register: "Register",
-                    lang_toggle: "አማርኛ",
+/* ---------- Translations ---------- */
+var I18N = {
+  en: {
+    site_name: "Wonji Fre Haymanot Sunday School",
+    nav_home: "Home", nav_about: "About", nav_departments: "Departments", nav_lessons: "Lessons",
+    nav_events: "Events", nav_contact: "Contact", nav_admin: "Records", nav_register: "Register",
+    hero_badge: "Ethiopian Orthodox Tewahedo Church",
+    hero_text: "A Sunday School where children and youth grow in faith, learn the teachings of the Church, and serve their community in love.",
+    hero_cta1: "Register a Student", hero_cta2: "About Us",
+    stat1_label: "Service Departments", stat2_label: "Grade Levels", stat3_num: "Sunday", stat3_label: "Regular Study Day",
+    pillars_title: "Our Core Pillars",
+    p1_title: "Spiritual Education", p1_text: "Structured lessons in faith, Scripture and Christian living for every grade level.",
+    p2_title: "Choir & Sacred Hymns", p2_text: "Learning and offering the sacred hymns and spiritual songs of the Church.",
+    p3_title: "Charity & Fellowship", p3_text: "Caring for those in need and building a loving community of believers.",
+    about_title: "About Us",
+    about_text: "Wonji Fre Haymanot Sunday School brings together students, teachers and parents in Wonji to learn, pray and serve together.",
+    mission_title: "Our Mission",
+    mission_text: "To teach children and youth the Orthodox Christian faith, nurture moral character, and prepare them to serve the Church and society.",
+    vision_title: "Our Vision",
+    vision_text: "A generation grounded in faith, knowledge and love, serving God and neighbor with a faithful heart.",
+    dept_title: "Our Departments", dept_intro: "Each department serves a part of the Sunday School's life and mission.",
+    d1_title: "Education Department", d1_text: "Organizes classes by grade level, trains Sunday School teachers, and prepares lesson plans on faith and Scripture.",
+    d2_title: "Choir & Sacred Arts Department", d2_text: "Trains members in sacred hymns, spiritual songs and church arts, and serves during services and feast days.",
+    d3_title: "Charity & Fellowship Department", d3_text: "Supports families and members in need and organizes fellowship activities.",
+    d4_title: "Youth & Outreach Department", d4_text: "Engages young people in service, mentoring and community outreach.",
+    lessons_title: "Spiritual Curriculum", lessons_intro: "A balanced program that grows with the student from kindergarten to adulthood.",
+    l1_title: "Doctrine of Faith", l1_text: "The Holy Trinity, the Creed, the sacraments and the foundations of Orthodox belief.",
+    l2_title: "Holy Scripture Study", l2_text: "Reading and understanding the Old and New Testaments, stories of the saints and the Psalms.",
+    l3_title: "Church Order & Liturgy", l3_text: "Church feasts and fasts, prayer, worship etiquette and the order of the Divine Liturgy.",
+    events_title: "Weekly Schedule", events_intro: "Join us each week for study, worship and fellowship.",
+    sch_sun_title: "Sunday Morning", sch_sun_1: "Opening prayer and hymns", sch_sun_2: "Grade-level classes", sch_sun_3: "Closing prayer and announcements",
+    sch_sat_title: "Saturday Afternoon", sch_sat_1: "Choir rehearsal", sch_sat_2: "Teachers' preparation and meetings", sch_sat_3: "Charity and fellowship activities",
+    sch_note: "Exact times may be adjusted by the school; please confirm through the Contact page.",
+    contact_title: "Contact Us", contact_intro: "Send us a message and we will reply as soon as we can.",
+    c_name: "Full Name", c_email: "Email", c_message: "Message", c_send: "Send Message",
+    contact_ok: "Thank you! Your message has been received.",
+    loc_title: "Location", loc_text: "Wonji, Oromia, Ethiopia",
+    loc_hint: "Visit us on Sunday for classes, or register a student online.",
+    reg_title: "Student Registration", reg_intro: "Fill in the form below to register a student. Fields marked with * are required.",
+    r_student: "Student Full Name", r_age: "Age", r_gender: "Gender", r_male: "Male", r_female: "Female",
+    r_grade: "Grade Level", r_dept: "Preferred Department", r_guardian: "Parent / Guardian Name",
+    r_phone: "Phone Number", r_address: "Home Address", r_notes: "Additional Notes (optional)",
+    r_select: "Select...", r_submit: "Submit Registration",
+    r_dept_education: "Education Department", r_dept_choir: "Choir & Sacred Arts Department",
+    r_dept_charity: "Charity & Fellowship Department", r_dept_youth: "Youth & Outreach Department",
+    err_required: "This field is required.", err_age: "Enter a valid age (3-60).",
+    err_phone: "Enter a valid phone number.", err_email: "Enter a valid email address.",
+    err_form: "Please correct the highlighted fields.",
+    ticket_title: "Registration Successful", ticket_msg: "Please keep your Ticket ID and present it on the first Sunday.",
+    ticket_id: "Ticket ID", ticket_again: "Register Another Student", ticket_print: "Print Ticket",
+    rec_title: "Registration Records", rec_intro: "Registrations saved in this browser.",
+    rec_total: "Total registrations:", rec_export: "Export CSV", rec_clear: "Clear All", rec_empty: "No registrations yet.",
+    th_no: "#", th_ticket: "Ticket ID", th_student: "Student", th_age: "Age", th_gender: "Gender", th_grade: "Grade",
+    th_guardian: "Guardian", th_phone: "Phone", th_address: "Address", th_dept: "Department", th_date: "Registered", th_action: "Action",
+    rec_delete: "Delete",
+    confirm_delete: "Delete this registration?", confirm_clear: "Delete ALL registrations? This cannot be undone.",
+    export_none: "No records to export.", export_ok: "CSV file downloaded.", deleted_ok: "Registration deleted.", cleared_ok: "All registrations cleared.",
+    footer_text: "\u00A9 2026 Wonji Fre Haymanot Sunday School. All rights reserved.",
+    page_title: "Wonji Fre Haymanot Sunday School",
+    t_notes: "Notes"
+  },
+  am: {
+    site_name: "ወንጂ ፍሬ ሃይማኖት ሰንበት ትምህርት ቤት",
+    nav_home: "ዋና ገጽ", nav_about: "ስለ እኛ", nav_departments: "ክፍሎች", nav_lessons: "ትምህርቶች",
+    nav_events: "ፕሮግራም", nav_contact: "አድራሻ", nav_admin: "መዝገብ", nav_register: "ምዝገባ",
+    hero_badge: "የኢትዮጵያ ኦርቶዶክስ ተዋሕዶ ቤተ ክርስቲያን",
+    hero_text: "ሕፃናትና ወጣቶች በእምነት የሚያድጉበት፣ የቤተ ክርስቲያንን ትምህርት የሚማሩበትና ማኅበረሰባቸውን በፍቅር የሚያገለግሉበት ሰንበት ትምህርት ቤት።",
+    hero_cta1: "ተማሪ ይመዝግቡ", hero_cta2: "ስለ እኛ",
+    stat1_label: "የአገልግሎት ክፍሎች", stat2_label: "የክፍል ደረጃዎች", stat3_num: "እሑድ", stat3_label: "መደበኛ የትምህርት ቀን",
+    pillars_title: "ዋና ዋና ምሰሶዎቻችን",
+    p1_title: "መንፈሳዊ ትምህርት", p1_text: "ለእያንዳንዱ የክፍል ደረጃ በሃይማኖት፣ በመጽሐፍ ቅዱስና በክርስቲያናዊ አኗኗር የተደራጁ ትምህርቶች።",
+    p2_title: "መዘምራንና ቅዱስ መዝሙር", p2_text: "የቤተ ክርስቲያንን ቅዱስ መዝሙሮችና መንፈሳዊ ዜማዎች መማርና ማቅረብ።",
+    p3_title: "በጎ አድራጎትና ኅብረት", p3_text: "ችግረኞችን መርዳትና በፍቅር የተሳሰረ የምእመናን ኅብረት መገንባት።",
+    about_title: "ስለ እኛ",
+    about_text: "ወንጂ ፍሬ ሃይማኖት ሰንበት ትምህርት ቤት በወንጂ የሚገኙ ተማሪዎችን፣ መምህራንንና ወላጆችን ለመማር፣ ለመጸለይና ለማገልገል በአንድነት ያሰባስባል።",
+    mission_title: "ተልዕኮአችን",
+    mission_text: "ሕፃናትንና ወጣቶችን የኦርቶዶክስ ክርስትና እምነት ማስተማር፣ መልካም ሥነ ምግባርን ማዳበርና ቤተ ክርስቲያንንና ማኅበረሰቡን እንዲያገለግሉ ማዘጋጀት።",
+    vision_title: "ራዕያችን",
+    vision_text: "በእምነት፣ በዕውቀትና በፍቅር የጸና፣ እግዚአብሔርንና ጎረቤቱን በታማኝ ልብ የሚያገለግል ትውልድ ማፍራት።",
+    dept_title: "ክፍሎቻችን", dept_intro: "እያንዳንዱ ክፍል የሰንበት ትምህርት ቤቱን የሕይወትና የተልዕኮ አንድ ክፍል ያገለግላል።",
+    d1_title: "የትምህርት ክፍል", d1_text: "ትምህርቶችን በክፍል ደረጃ ያደራጃል፣ የሰንበት ትምህርት መምህራንን ያሠለጥናል፣ በሃይማኖትና በመጽሐፍ ቅዱስ ላይ የተመሠረቱ የትምህርት ዕቅዶችን ያዘጋጃል።",
+    d2_title: "የመዘምራንና ኪነ ጥበብ ክፍል", d2_text: "አባላትን በቅዱስ መዝሙር፣ በመንፈሳዊ ዜማና በቤተ ክርስቲያን ጥበባት ያሠለጥናል፣ በአገልግሎትና በበዓላት ወቅት ያገለግላል።",
+    d3_title: "የበጎ አድራጎትና ኅብረት ክፍል", d3_text: "ችግረኛ ቤተሰቦችንና አባላትን ይረዳል፣ የኅብረት ተግባራትን ያዘጋጃል።",
+    d4_title: "የወጣቶችና የተልዕኮ ክፍል", d4_text: "ወጣቶችን በአገልግሎት፣ በምክርና በማኅበረሰብ ተደራሽነት ያሳትፋል።",
+    lessons_title: "መንፈሳዊ ሥርዓተ ትምህርት", lessons_intro: "ከመዋዕለ ሕፃናት እስከ አዋቂነት ከተማሪው ጋር አብሮ የሚያድግ ሚዛናዊ ፕሮግራም።",
+    l1_title: "የሃይማኖት ትምህርት", l1_text: "ቅድስት ሥላሴ፣ ጸሎተ ሃይማኖት፣ ምስጢራተ ቤተ ክርስቲያንና የኦርቶዶክስ እምነት መሠረቶች።",
+    l2_title: "የመጽሐፍ ቅዱስ ጥናት", l2_text: "ብሉይና ሐዲስ ኪዳንን ማንበብና መረዳት፣ የቅዱሳን ታሪክና መዝሙረ ዳዊት።",
+    l3_title: "የቤተ ክርስቲያን ሥርዓትና ቅዳሴ", l3_text: "የቤተ ክርስቲያን በዓላትና አጽዋማት፣ ጸሎት፣ የአምልኮ ሥነ ሥርዓትና የቅዳሴ ሥርዓት።",
+    events_title: "ሳምንታዊ መርሐ ግብር", events_intro: "በየሳምንቱ ለትምህርት፣ ለአምልኮና ለኅብረት ይቀላቀሉን።",
+    sch_sun_title: "እሑድ ጠዋት", sch_sun_1: "የመክፈቻ ጸሎትና መዝሙር", sch_sun_2: "በክፍል ደረጃ የሚሰጡ ትምህርቶች", sch_sun_3: "የመዝጊያ ጸሎትና ማሳሰቢያ",
+    sch_sat_title: "ቅዳሜ ከሰዓት", sch_sat_1: "የመዘምራን ልምምድ", sch_sat_2: "የመምህራን ዝግጅትና ስብሰባ", sch_sat_3: "የበጎ አድራጎትና የኅብረት ተግባራት",
+    sch_note: "ትክክለኛው ሰዓት በትምህርት ቤቱ ሊስተካከል ይችላል፤ እባክዎ በአድራሻ ገጽ በኩል ያረጋግጡ።",
+    contact_title: "ያግኙን", contact_intro: "መልእክት ይላኩልን፤ በተቻለ ፍጥነት እንመልሳለን።",
+    c_name: "ሙሉ ስም", c_email: "ኢሜይል", c_message: "መልእክት", c_send: "መልእክት ላክ",
+    contact_ok: "እናመሰግናለን! መልእክትዎ ደርሶናል።",
+    loc_title: "አድራሻ", loc_text: "ወንጂ፣ ኦሮሚያ፣ ኢትዮጵያ",
+    loc_hint: "ለትምህርት እሑድ ይጎብኙን፤ ወይም ተማሪን በኢንተርኔት ይመዝግቡ።",
+    reg_title: "የተማሪ ምዝገባ", reg_intro: "ተማሪ ለመመዝገብ ከታች ያለውን ቅጽ ይሙሉ። በ * የተመለከቱ መስኮች መሞላት አለባቸው።",
+    r_student: "የተማሪው ሙሉ ስም", r_age: "ዕድሜ", r_gender: "ጾታ", r_male: "ወንድ", r_female: "ሴት",
+    r_grade: "የክፍል ደረጃ", r_dept: "የሚፈልጉት ክፍል", r_guardian: "የወላጅ / አሳዳጊ ስም",
+    r_phone: "ስልክ ቁጥር", r_address: "የመኖሪያ አድራሻ", r_notes: "ተጨማሪ ማስታወሻ (አማራጭ)",
+    r_select: "ይምረጡ...", r_submit: "ምዝገባውን አስገባ",
+    r_dept_education: "የትምህርት ክፍል", r_dept_choir: "የመዘምራንና ኪነ ጥበብ ክፍል",
+    r_dept_charity: "የበጎ አድራጎትና ኅብረት ክፍል", r_dept_youth: "የወጣቶችና የተልዕኮ ክፍል",
+    err_required: "ይህ መስክ መሞላት አለበት።", err_age: "ትክክለኛ ዕድሜ ያስገቡ (3-60)።",
+    err_phone: "ትክክለኛ ስልክ ቁጥር ያስገቡ።", err_email: "ትክክለኛ ኢሜይል አድራሻ ያስገቡ።",
+    err_form: "እባክዎ ምልክት የተደረገባቸውን መስኮች ያስተካክሉ።",
+    ticket_title: "ምዝገባው ተሳክቷል", ticket_msg: "እባክዎ የቲኬት መታወቂያዎን ይያዙ፤ በመጀመሪያው እሑድ ያቅርቡ።",
+    ticket_id: "የቲኬት መታወቂያ", ticket_again: "ሌላ ተማሪ ይመዝግቡ", ticket_print: "ቲኬት አትም",
+    rec_title: "የምዝገባ መዝገብ", rec_intro: "በዚህ ብሮውዘር ላይ የተቀመጡ ምዝገባዎች።",
+    rec_total: "ጠቅላላ ምዝገባ፦", rec_export: "CSV አውጣ", rec_clear: "ሁሉንም አጥፋ", rec_empty: "እስካሁን ምንም ምዝገባ የለም።",
+    th_no: "ተ.ቁ", th_ticket: "የቲኬት መታወቂያ", th_student: "ተማሪ", th_age: "ዕድሜ", th_gender: "ጾታ", th_grade: "የክፍል ደረጃ",
+    th_guardian: "አሳዳጊ", th_phone: "ስልክ", th_address: "አድራሻ", th_dept: "ክፍል", th_date: "የተመዘገበበት", th_action: "እርምጃ",
+    rec_delete: "ሰርዝ",
+    confirm_delete: "ይህን ምዝገባ ልሰርዝ?", confirm_clear: "ሁሉንም ምዝገባዎች ልሰርዝ? ይህ ሊመለስ አይችልም።",
+    export_none: "ለማውጣት ምንም መዝገብ የለም።", export_ok: "CSV ፋይል ወርዷል።", deleted_ok: "ምዝገባው ተሰርዟል።", cleared_ok: "ሁሉም ምዝገባዎች ተጠርገዋል።",
+    footer_text: "\u00A9 2026 ወንጂ ፍሬ ሃይማኖት ሰንበት ትምህርት ቤት። መብቱ በሕግ የተጠበቀ ነው።",
+    page_title: "ወንጂ ፍሬ ሃይማኖት ሰንበት ትምህርት ቤት",
+    t_notes: "ማስታወሻ"
+  }
+};
 
-                    hero_badge: "Ethiopian Orthodox Tewahedo Church",
-                    hero_title: "Wonji Fre Haymanot Sunday School",
-                    hero_subtitle: "Nurturing a generation grounded in faith, spiritual knowledge, and dedicated church service.",
-                    hero_btn_reg: "Register Now",
-                    hero_btn_learn: "Explore Departments",
+/* ---------- State & storage helpers ---------- */
+var STORAGE_KEY = "wfh_registrations";
+var MESSAGES_KEY = "wfh_messages";
+var LANG_KEY = "wfh_lang";
+var currentLang = "en";
+var currentPage = "home";
+var lastTicket = null;
+var memoryStore = {};
 
-                    stat_1: "Service Departments",
-                    stat_2: "Grade Levels",
-                    stat_3_val: "Sunday",
-                    stat_3: "Regular Study Day",
+function storeGet(key) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch (e) {
+    return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+  }
+}
 
-                    home_pillars_title: "Core Pillars of Ministry",
-                    home_pillars_sub: "Spiritual programs organized for children, youth, and adults at our Sunday School.",
-                    tag_edu: "Education",
-                    card1_title: "Spiritual Education",
-                    card1_desc: "Structured church teachings, catechism, and liturgical studies tailored for all age groups.",
-                    tag_choir: "Choir",
-                    card2_title: "Choir & Sacred Hymns",
-                    card2_desc: "Learning and serving through traditional Ethiopian Orthodox hymns, Wereb, and spiritual songs.",
-                    tag_charity: "Service",
-                    card3_title: "Charity & Fellowship",
-                    card3_desc: "Putting faith into action through volunteer work, charity drives, and community support.",
+function storeSet(key, value) {
+  try {
+    window.localStorage.setItem(key, value);
+    return true;
+  } catch (e) {
+    memoryStore[key] = value;
+    return false;
+  }
+}
 
-                    about_title: "About Wonji Fre Haymanot Sunday School",
-                    about_sub: "Our vision, mission, and spiritual foundation.",
-                    mission_title: "Our Mission",
-                    mission_desc: "To teach children and youth the dogma, canon, and sacred traditions of the Ethiopian Orthodox Tewahedo Church.",
-                    vision_title: "Our Vision",
-                    vision_desc: "To build a spiritually mature, knowledgeable, and service-oriented community dedicated to the Church.",
+function loadList(key) {
+  var raw = storeGet(key);
+  if (!raw) { return []; }
+  try {
+    var parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
 
-                    dept_title: "Sunday School Departments",
-                    dept_sub: "Specialized ministries where students learn and serve according to their age and gifts.",
-                    dept1_name: "Education Department",
-                    dept1_desc: "Organizes Bible study, doctrinal lessons, church history, and Christian ethics curricula.",
-                    dept2_name: "Choir & Sacred Arts Department",
-                    dept2_desc: "Provides hymn training, traditional instruments, and spiritual literature.",
-[12/14/2026 11:45 PM] Asir: lessons_title: "Spiritual Curriculum",
-                    lessons_sub: "Core subjects taught across our Sunday School levels.",
-                    les1_title: "Doctrine of Faith",
-                    les1_desc: "The Five Pillars of Mystery, foundations of Orthodox belief, and prayer interpretation.",
-                    les2_title: "Holy Scripture Study",
-                    les2_desc: "Overview, history, and spiritual lessons from the Old and New Testaments.",
-                    les3_title: "Church Order & Liturgy",
-                    les3_desc: "Understanding the Divine Liturgy, fasting seasons, feasts, and Christian living.",
+function saveList(key, list) {
+  return storeSet(key, JSON.stringify(list));
+}
 
-                    events_title: "Weekly Schedule",
-                    events_sub: "Regular study and fellowship hours.",
-                    ev1_day: "Every Sunday Morning",
-                    ev1_title: "Regular Youth & Children's Classes",
-                    ev1_desc: "Following the Divine Liturgy from 3:00 to 5:30 Local Time across all classrooms.",
-                    ev2_day: "Every Saturday Afternoon",
-                    ev2_title: "Choir Practice & Department Meetings",
-                    ev2_desc: "From 9:00 to 11:30 Local Time.",
+function t(key) {
+  var table = I18N[currentLang] || I18N.en;
+  if (Object.prototype.hasOwnProperty.call(table, key)) { return table[key]; }
+  if (Object.prototype.hasOwnProperty.call(I18N.en, key)) { return I18N.en[key]; }
+  return key;
+}
 
-                    contact_title: "Contact Us",
-                    contact_sub: "Have a question or inquiry? Send us a message directly.",
-                    lbl_sender_name: "Full Name",
-                    lbl_sender_phone: "Phone Number",
-                    lbl_message: "Message",
-                    btn_send_msg: "Send Message",
+function el(id) { return document.getElementById(id); }
 
-                    reg_page_title: "Student Online Registration Form",
-                    reg_page_sub: "Fill out accurate details below to receive your official registration ticket.",
-                    sec_student: "1. Student Information",
-                    lbl_fullname: "Full Name (with Grandfather's Name)",
-                    lbl_christian: "Baptismal / Christian Name",
-                    lbl_gender: "Gender",
-                    opt_select: "Select...",
-                    opt_male: "Male",
-                    opt_female: "Female",
-                    lbl_age: "Age",
-                    lbl_grade: "Regular School Grade",
-                    sec_guardian: "2. Parent / Guardian Information",
-                    lbl_parent_name: "Parent or Guardian Full Name",
-                    lbl_parent_phone: "Parent Phone Number",
-                    btn_submit_reg: "Complete Registration",
+/* ---------- Toast ---------- */
+var toastTimer = null;
+function showToast(message) {
+  var box = el("toast");
+  if (!box) { return; }
+  box.textContent = message;
+  box.classList.add("show");
+  if (toastTimer) { window.clearTimeout(toastTimer); }
+  toastTimer = window.setTimeout(function () { box.classList.remove("show"); }, 2600);
+}
 
-                    ticket_success: "✅ Registration Completed Successfully!",
-                    ticket_note: "Please save this Ticket ID or take a screenshot for your records.",
-                    btn_new_reg: "Register Another Student",
+/* ---------- Language ---------- */
+function applyLanguage(lang) {
+  if (lang !== "am" && lang !== "en") { lang = "en"; }
+  currentLang = lang;
+  storeSet(LANG_KEY, lang);
+  document.documentElement.setAttribute("lang", lang);
+  document.title = t("page_title");
 
-                    admin_title: "Registered Students Directory",
-                    admin_sub: "List of students registered on this browser/device.",
-                    btn_export: "Download CSV (Excel)",
+  var nodes = document.querySelectorAll("[data-i18n]");
+  for (var i = 0; i < nodes.length; i++) {
+    var key = nodes[i].getAttribute("data-i18n");
+    nodes[i].textContent = t(key);
+  }
 
-                    footer_text: "© 2026 Wonji Fre Haymanot Sunday School. All Rights Reserved."
-                }
-            };
+  var langBtns = document.querySelectorAll(".lang-btn");
+  for (var j = 0; j < langBtns.length; j++) {
+    var isActive = langBtns[j].getAttribute("data-lang") === lang;
+    if (isActive) { langBtns[j].classList.add("active"); } else { langBtns[j].classList.remove("active"); }
+    langBtns[j].setAttribute("aria-pressed", isActive ? "true" : "false");
+  }
 
-            let currentLang = 'am';
-            try {
-                currentLang = localStorage.getItem('wfh_lang') || 'am';
-            } catch (err) {
-                currentLang = 'am';
-            }
+  clearAllErrors();
+  renderRecords();
+  if (lastTicket) { renderTicket(lastTicket); }
+}
 
-            function applyLanguage(lang) {
-                currentLang = lang;
-                try {
-                    localStorage.setItem('wfh_lang', lang);
-                } catch (err) {}
-                document.documentElement.lang = lang;
-                document.querySelectorAll('[data-i18n]').forEach(function (el) {
-                    const key = el.getAttribute('data-i18n');
-                    if (translations[lang] && translations[lang][key]) {
-                        el.textContent = translations[lang][key];
-                    }
-                });
-            }
+/* ---------- Navigation ---------- */
+function switchPage(name) {
+  var target = el("page-" + name);
+  if (!target) { name = "home"; target = el("page-home"); }
+  var pages = document.querySelectorAll(".page");
+  for (var i = 0; i < pages.length; i++) { pages[i].classList.remove("active"); }
+  target.classList.add("active");
+  currentPage = name;
 
-            function toggleLanguage() {
-                applyLanguage(currentLang === 'am' ? 'en' : 'am');
-            }
-[12/14/2026 11:45 PM] Asir: function getRecords() {
-                try {
-                    return JSON.parse(localStorage.getItem('wfh_registrations') || '[]');
-                } catch (err) {
-                    return [];
-                }
-            }
+  var navBtns = document.querySelectorAll("#mainNav .nav-btn");
+  for (var j = 0; j < navBtns.length; j++) {
+    var match = navBtns[j].getAttribute("data-page") === name;
+    if (match) {
+      navBtns[j].classList.add("active");
+      navBtns[j].setAttribute("aria-current", "page");
+    } else {
+      navBtns[j].classList.remove("active");
+      navBtns[j].removeAttribute("aria-current");
+    }
+  }
 
-            function renderRecords() {
-                const tbody = document.getElementById('recordsTableBody');
-                if (!tbody) return;
-                const records = getRecords();
+  var nav = el("mainNav");
+  if (nav) { nav.classList.remove("open"); }
 
-                if (records.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b;">ምንም የተመዘገበ መረጃ የለም።</td></tr>';
-                    return;
-                }
+  if (name === "admin") { renderRecords(); }
+  window.scrollTo(0, 0);
+}
 
-                tbody.innerHTML = records.map(function (r) {
-                    return '<tr>' +
-                        '<td><strong>' + r.ticketId + '</strong></td>' +
-                        '<td>' + r.fullName + '</td>' +
-                        '<td>' + r.gender + ' (' + r.age + ')</td>' +
-                        '<td>' + r.grade + '</td>' +
-                        '<td>' + r.parentName + ' (' + r.parentPhone + ')</td>' +
-                        '</tr>';
-                }).join('');
-            }
+/* ---------- Validation helpers ---------- */
+function setError(name, message) {
+  var spans = document.querySelectorAll('[data-err="' + name + '"]');
+  for (var i = 0; i < spans.length; i++) {
+    spans[i].textContent = message || "";
+    var field = spans[i].parentNode;
+    if (field && field.classList) {
+      if (message) { field.classList.add("invalid"); } else { field.classList.remove("invalid"); }
+    }
+  }
+}
 
-            function switchPage(pageId) {
-                document.querySelectorAll('.page-view').forEach(function (sec) {
-                    sec.classList.remove('active');
-                });
-                document.querySelectorAll('.nav-item').forEach(function (btn) {
-                    btn.classList.remove('active');
-                });
+function clearAllErrors() {
+  var spans = document.querySelectorAll("[data-err]");
+  for (var i = 0; i < spans.length; i++) {
+    spans[i].textContent = "";
+    if (spans[i].parentNode && spans[i].parentNode.classList) { spans[i].parentNode.classList.remove("invalid"); }
+  }
+  var alertBox = el("regAlert");
+  if (alertBox) { alertBox.classList.remove("show"); alertBox.textContent = ""; }
+}
 
-                const target = document.getElementById('page-' + pageId);
-                if (target) {
-                    target.classList.add('active');
-                }
+function trimValue(id) {
+  var node = el(id);
+  return node ? String(node.value || "").trim() : "";
+}
 
-                const activeBtn = document.querySelector('.nav-item[data-target="' + pageId + '"]');
-                if (activeBtn) {
-                    activeBtn.classList.add('active');
-                }
+/* ---------- Labels ---------- */
+function genderLabel(value) {
+  if (value === "male") { return t("r_male"); }
+  if (value === "female") { return t("r_female"); }
+  return value || "";
+}
 
-                const navLinks = document.getElementById('navLinks');
-                if (navLinks) {
-                    navLinks.classList.remove('show');
-                }
+function deptLabel(value) {
+  var key = "r_dept_" + value;
+  if (Object.prototype.hasOwnProperty.call(I18N.en, key)) { return t(key); }
+  return value || "";
+}
 
-                if (pageId === 'admin') {
-                    renderRecords();
-                }
+function deptLabelEnglish(value) {
+  var key = "r_dept_" + value;
+  return Object.prototype.hasOwnProperty.call(I18N.en, key) ? I18N.en[key] : (value || "");
+}
 
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
+function formatDate(iso) {
+  try {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) { return String(iso || ""); }
+    return d.toLocaleString(currentLang === "am" ? "am-ET" : "en-GB");
+  } catch (e) {
+    return String(iso || "");
+  }
+}
 
-            function resetRegistration() {
-                const form = document.getElementById('regForm');
-                if (form) form.reset();
-                document.getElementById('ticketBox').style.display = 'none';
-                document.getElementById('formContainer').style.display = 'block';
-            }
+/* ---------- Ticket ---------- */
+function generateTicketId(existing) {
+  var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  var used = {};
+  for (var i = 0; i < existing.length; i++) { used[existing[i].ticketId] = true; }
+  var id = "";
+  var attempts = 0;
+  do {
+    var code = "";
+    for (var k = 0; k < 6; k++) {
+      code += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    id = "WFH-" + code;
+    attempts++;
+  } while (used[id] && attempts < 500);
+  return id;
+}
 
-            function exportCSV() {
-                const records = getRecords();
-                if (records.length === 0) return;
+function addTicketRow(tbody, label, value) {
+  var tr = document.createElement("tr");
+  var td1 = document.createElement("td");
+  var td2 = document.createElement("td");
+  td1.textContent = label;
+  td2.textContent = value;
+  tr.appendChild(td1);
+  tr.appendChild(td2);
+  tbody.appendChild(tr);
+}
 
-                const headers = ["Ticket ID", "Full Name", "Christian Name", "Gender", "Age", "Grade", "Parent Name", "Parent Phone", "Date"];
-                const rows = records.map(function (r) {
-                    return [r.ticketId, r.fullName, r.christianName, r.gender, r.age, r.grade, r.parentName, r.parentPhone, r.date]
-                        .map(function (val) { return '"' + String(val).replace(/"/g, '""') + '"'; })
-                        .join(',');
-                });
+function renderTicket(rec) {
+  var idText = el("ticketIdText");
+  var body = el("ticketBody");
+  if (!idText || !body) { return; }
+  idText.textContent = rec.ticketId;
+  while (body.firstChild) { body.removeChild(body.firstChild); }
+  addTicketRow(body, t("r_student"), rec.studentName);
+  addTicketRow(body, t("r_age"), String(rec.age));
+  addTicketRow(body, t("r_gender"), genderLabel(rec.gender));
+  addTicketRow(body, t("r_grade"), rec.grade);
+  addTicketRow(body, t("r_dept"), deptLabel(rec.dept));
+  addTicketRow(body, t("r_guardian"), rec.guardian);
+  addTicketRow(body, t("r_phone"), rec.phone);
+  addTicketRow(body, t("r_address"), rec.address);
+  if (rec.notes) { addTicketRow(body, t("t_notes"), rec.notes); }
+  addTicketRow(body, t("th_date"), formatDate(rec.createdAt));
+}
 
-                const csvContent = "\uFEFF" + [headers.join(','), ...rows].join('\n');
-                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement("a");
-                link.href = url;
-                link.download = "wonji_fre_haymanot_registrations.csv";
-                link.click();
-                URL.revokeObjectURL(url);
-            }
+function showTicket(rec) {
+  lastTicket = rec;
+  renderTicket(rec);
+  el("regFormCard").style.display = "none";
+  el("regTicket").style.display = "block";
+  window.scrollTo(0, 0);
+}
 
-            // Expose globally as fallback
-            window.switchPage = switchPage;
-            window.toggleLanguage = toggleLanguage;
-            window.resetRegistration = resetRegistration;
-            window.exportCSV = exportCSV;
-[12/14/2026 11:45 PM] Asir: // Attach click handlers cleanly
-            document.querySelectorAll('[data-page]').forEach(function (el) {
-                el.addEventListener('click', function () {
-                    switchPage(el.getAttribute('data-page'));
-                });
-            });
+function resetRegistration() {
+  lastTicket = null;
+  var form = el("regForm");
+  if (form) { form.reset(); }
+  clearAllErrors();
+  el("regTicket").style.display = "none";
+  el("regFormCard").style.display = "block";
+  var first = el("studentName");
+  if (first) { first.focus(); }
+  window.scrollTo(0, 0);
+}
 
-            const langBtn = document.getElementById('langToggleBtn');
-            if (langBtn) {
-                langBtn.addEventListener('click', toggleLanguage);
-            }
+/* ---------- Registration submit ---------- */
+function handleRegSubmit(event) {
+  event.preventDefault();
+  clearAllErrors();
 
-            const menuToggle = document.getElementById('menuToggle');
-            if (menuToggle) {
-                menuToggle.addEventListener('click', function () {
-                    document.getElementById('navLinks').classList.toggle('show');
-                });
-            }
+  var data = {
+    studentName: trimValue("studentName"),
+    age: trimValue("age"),
+    gender: trimValue("gender"),
+    grade: trimValue("grade"),
+    dept: trimValue("dept"),
+    guardian: trimValue("guardian"),
+    phone: trimValue("phone"),
+    address: trimValue("address"),
+    notes: trimValue("notes")
+  };
 
-            const newRegBtn = document.getElementById('newRegBtn');
-            if (newRegBtn) {
-                newRegBtn.addEventListener('click', resetRegistration);
-            }
+  var valid = true;
+  var required = ["studentName", "gender", "grade", "dept", "guardian", "address"];
+  for (var i = 0; i < required.length; i++) {
+    if (!data[required[i]]) { setError(required[i], t("err_required")); valid = false; }
+  }
 
-            const exportCsvBtn = document.getElementById('exportCsvBtn');
-            if (exportCsvBtn) {
-                exportCsvBtn.addEventListener('click', exportCSV);
-            }
+  if (!data.age) {
+    setError("age", t("err_required")); valid = false;
+  } else {
+    var ageNum = Number(data.age);
+    if (!isFinite(ageNum) || Math.floor(ageNum) !== ageNum || ageNum < 3 || ageNum > 60) {
+      setError("age", t("err_age")); valid = false;
+    }
+  }
 
-            const regForm = document.getElementById('regForm');
-            if (regForm) {
-                regForm.addEventListener('submit', function (e) {
-                    e.preventDefault();
+  if (!data.phone) {
+    setError("phone", t("err_required")); valid = false;
+  } else if (!/^\+?[0-9][0-9\s\-()]{6,18}$/.test(data.phone)) {
+    setError("phone", t("err_phone")); valid = false;
+  }
 
-                    const record = {
-                        ticketId: 'WFH-' + Math.floor(100000 + Math.random() * 900000),
-                        fullName: document.getElementById('fullName').value,
-                        christianName: document.getElementById('christianName').value || '-',
-                        gender: document.getElementById('gender').value,
-                        age: document.getElementById('age').value,
-                        grade: document.getElementById('grade').value,
-                        parentName: document.getElementById('parentName').value,
-                        parentPhone: document.getElementById('parentPhone').value,
-                        date: new Date().toLocaleDateString('en-GB')
-                    };
+  if (!valid) {
+    var alertBox = el("regAlert");
+    alertBox.textContent = t("err_form");
+    alertBox.classList.add("show");
+    return;
+  }
 
-                    const records = getRecords();
-                    records.unshift(record);
-                    try {
-                        localStorage.setItem('wfh_registrations', JSON.stringify(records));
-                    } catch (err) {}
+  var list = loadList(STORAGE_KEY);
+  var record = {
+    ticketId: generateTicketId(list),
+    studentName: data.studentName,
+    age: Number(data.age),
+    gender: data.gender,
+    grade: data.grade,
+    dept: data.dept,
+    guardian: data.guardian,
+    phone: data.phone,
+    address: data.address,
+    notes: data.notes,
+    createdAt: new Date().toISOString()
+  };
+  list.push(record);
+  saveList(STORAGE_KEY, list);
+  renderRecords();
+  showTicket(record);
+}
 
-                    document.getElementById('ticketDetails').innerHTML =
-                        '<div class="ticket-row"><strong>Ticket ID / መለያ ቁጥር:</strong> <span style="color:#065f46;font-weight:700;">' + record.ticketId + '</span></div>' +
-                        '<div class="ticket-row"><strong>Full Name / ሙሉ ስም:</strong> <span>' + record.fullName + '</span></div>' +
-                        '<div class="ticket-row"><strong>Christian Name / የክርስትና ስም:</strong> <span>' + record.christianName + '</span></div>' +
-                        '<div class="ticket-row"><strong>Gender & Age / ጾታ እና ዕድሜ:</strong> <span>' + record.gender + ' (' + record.age + ')</span></div>' +
-                        '<div class="ticket-row"><strong>Grade / ክፍል:</strong> <span>' + record.grade + '</span></div>' +
-                        '<div class="ticket-row"><strong>Guardian / ወላጅ:</strong> <span>' + record.parentName + ' (' + record.parentPhone + ')</span></div>' +
-                        '<div class="ticket-row"><strong>Date / ቀን:</strong> <span>' + record.date + '</span></div>';
+/* ---------- Contact form ---------- */
+function handleContactSubmit(event) {
+  event.preventDefault();
+  var okBox = el("contactOk");
+  okBox.classList.remove("show");
+  setError("cName", ""); setError("cEmail", ""); setError("cMessage", "");
 
-                    document.getElementById('formContainer').style.display = 'none';
-                    document.getElementById('ticketBox').style.display = 'block';
-                });
-            }
+  var name = trimValue("cName");
+  var email = trimValue("cEmail");
+  var message = trimValue("cMessage");
+  var valid = true;
 
-            const contactForm = document.getElementById('contactForm');
-            if (contactForm) {
-                contactForm.addEventListener('submit', function (e) {
-                    e.preventDefault();
-[12/14/2026 11:45 PM] Asir: contactForm.reset();
-                    const successBox = document.getElementById('contactSuccess');
-                    successBox.style.display = 'block';
-                    setTimeout(function () {
-                        successBox.style.display = 'none';
-                    }, 4000);
-                });
-            }
+  if (!name) { setError("cName", t("err_required")); valid = false; }
+  if (!email) {
+    setError("cEmail", t("err_required")); valid = false;
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    setError("cEmail", t("err_email")); valid = false;
+  }
+  if (!message) { setError("cMessage", t("err_required")); valid = false; }
+  if (!valid) { return; }
 
-            applyLanguage(currentLang);
-        })();
-    </script>
+  var messages = loadList(MESSAGES_KEY);
+  messages.push({ name: name, email: email, message: message, createdAt: new Date().toISOString() });
+  saveList(MESSAGES_KEY, messages);
+
+  el("contactForm").reset();
+  okBox.classList.add("show");
+  showToast(t("contact_ok"));
+}
+
+/* ---------- Records table ---------- */
+function makeCell(text, className) {
+  var td = document.createElement("td");
+  td.textContent = text;
+  if (className) { td.className = className; }
+  return td;
+}
+
+function renderRecords() {
+  var body = el("recBody");
+  var empty = el("recEmpty");
+  var count = el("recCount");
+  if (!body || !empty || !count) { return; }
+
+  var list = loadList(STORAGE_KEY);
+  while (body.firstChild) { body.removeChild(body.firstChild); }
+  count.textContent = String(list.length);
+  empty.style.display = list.length ? "none" : "block";
+
+  for (var i = 0; i < list.length; i++) {
+    var r = list[i];
+    var tr = document.createElement("tr");
+    tr.appendChild(makeCell(String(i + 1)));
+    tr.appendChild(makeCell(r.ticketId, "mono"));
+    tr.appendChild(makeCell(r.studentName));
+    tr.appendChild(makeCell(String(r.age)));
+    tr.appendChild(makeCell(genderLabel(r.gender)));
+    tr.appendChild(makeCell(r.grade));
+    tr.appendChild(makeCell(r.guardian));
+    tr.appendChild(makeCell(r.phone));
+    tr.appendChild(makeCell(r.address));
+    tr.appendChild(makeCell(deptLabel(r.dept)));
+    tr.appendChild(makeCell(formatDate(r.createdAt)));
+
+    var actionTd = document.createElement("td");
+    var delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "btn btn-danger btn-sm";
+    delBtn.textContent = t("rec_delete");
+    delBtn.setAttribute("data-delete", r.ticketId);
+    actionTd.appendChild(delBtn);
+    tr.appendChild(actionTd);
+
+    body.appendChild(tr);
+  }
+}
+
+function deleteRecord(ticketId) {
+  if (!window.confirm(t("confirm_delete"))) { return; }
+  var list = loadList(STORAGE_KEY);
+  var next = [];
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].ticketId !== ticketId) { next.push(list[i]); }
+  }
+  saveList(STORAGE_KEY, next);
+  renderRecords();
+  showToast(t("deleted_ok"));
+}
+
+function clearRecords() {
+  var list = loadList(STORAGE_KEY);
+  if (!list.length) { return; }
+  if (!window.confirm(t("confirm_clear"))) { return; }
+  saveList(STORAGE_KEY, []);
+  renderRecords();
+  showToast(t("cleared_ok"));
+}
+
+/* ---------- CSV export ---------- */
+function csvCell(value) {
+  var s = (value === null || value === undefined) ? "" : String(value);
+  if (/^[=@\t\r]/.test(s)) {
+    s = "'" + s;
+  } else if (/^[+\-]/.test(s) && !/^[+\-]?[0-9][0-9\s\-()]*$/.test(s)) {
+    s = "'" + s;
+  }
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+function exportCSV() {
+  var list = loadList(STORAGE_KEY);
+  if (!list.length) { showToast(t("export_none")); return; }
+
+  var headers = ["No", "Ticket ID", "Student Name", "Age", "Gender", "Grade", "Department",
+                 "Parent/Guardian", "Phone", "Address", "Notes", "Registered At"];
+  var lines = [];
+  var headerCells = [];
+  for (var h = 0; h < headers.length; h++) { headerCells.push(csvCell(headers[h])); }
+  lines.push(headerCells.join(","));
+
+  for (var i = 0; i < list.length; i++) {
+    var r = list[i];
+    var row = [
+      i + 1, r.ticketId, r.studentName, r.age,
+      r.gender === "male" ? "Male" : (r.gender === "female" ? "Female" : r.gender),
+      r.grade, deptLabelEnglish(r.dept), r.guardian, r.phone, r.address, r.notes || "", r.createdAt
+    ];
+    var cells = [];
+    for (var c = 0; c < row.length; c++) { cells.push(csvCell(row[c])); }
+    lines.push(cells.join(","));
+  }
+
+  var csv = "\uFEFF" + lines.join("\r\n");
+  var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  var now = new Date();
+  var fileName = "wonji-fre-haymanot-registrations-" + now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate()) + ".csv";
+
+  if (window.navigator && typeof window.navigator.msSaveBlob === "function") {
+    window.navigator.msSaveBlob(blob, fileName);
+  } else {
+    var url = window.URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = fileName;
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.setTimeout(function () { window.URL.revokeObjectURL(url); }, 1000);
+  }
+  showToast(t("export_ok"));
+}
+
+/* ---------- Init (after DOM is ready) ---------- */
+document.addEventListener("DOMContentLoaded", function () {
+  /* page navigation: any element with data-page */
+  var pageButtons = document.querySelectorAll("[data-page]");
+  for (var i = 0; i < pageButtons.length; i++) {
+    pageButtons[i].addEventListener("click", function (ev) {
+      var target = ev.currentTarget.getAttribute("data-page");
+      switchPage(target);
+    });
+  }
+
+  /* language toggle */
+  var langButtons = document.querySelectorAll(".lang-btn");
+  for (var j = 0; j < langButtons.length; j++) {
+    langButtons[j].addEventListener("click", function (ev) {
+      applyLanguage(ev.currentTarget.getAttribute("data-lang"));
+    });
+  }
+
+  /* mobile menu */
+  var navToggle = el("navToggle");
+  if (navToggle) {
+    navToggle.addEventListener("click", function () {
+      var nav = el("mainNav");
+      if (nav) { nav.classList.toggle("open"); }
+    });
+  }
+
+  /* forms */
+  el("regForm").addEventListener("submit", handleRegSubmit);
+  el("contactForm").addEventListener("submit", handleContactSubmit);
+
+  /* ticket buttons */
+  el("registerAgainBtn").addEventListener("click", resetRegistration);
+  el("printBtn").addEventListener("click", function () { window.print(); });
+
+  /* records buttons */
+  el("exportBtn").addEventListener("click", exportCSV);
+  el("clearBtn").addEventListener("click", clearRecords);
+  el("recBody").addEventListener("click", function (ev) {
+    var node = ev.target;
+    if (node && node.getAttribute && node.getAttribute("data-delete")) {
+      deleteRecord(node.getAttribute("data-delete"));
+    }
+  });
+
+  /* restore saved language, then show home */
+  var saved = storeGet(LANG_KEY);
+  applyLanguage(saved === "am" ? "am" : "en");
+  switchPage("home");
+});
+</script>
 </body>
 </html>
